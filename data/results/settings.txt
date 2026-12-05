@@ -1,0 +1,6 @@
+ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers
+preset=medium
+crf=[18, 23, 28, 33, 38, 43]
+start=0s seconds=3
+fps_out=30 size=960x540
+extended with extend_x264.py: crf=[46, 49, 51] preset=medium (ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers)
