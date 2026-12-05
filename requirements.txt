@@ -1,0 +1,7 @@
+# Minimum versions. The exact versions of each run are written to
+# results/requirements_used.txt and will be pinned here after the M2 runs.
+# For an NVIDIA GPU, install the CUDA build of torch (see README).
+torch>=2.2
+numpy>=1.26
+pillow>=10.0
+matplotlib>=3.8
