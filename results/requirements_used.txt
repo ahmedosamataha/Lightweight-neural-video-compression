@@ -1,0 +1,5 @@
+torch==2.11.0+cu128
+numpy==2.2.6
+pillow==12.3.0
+matplotlib==3.10.9
+imageio-ffmpeg==0.8.2
