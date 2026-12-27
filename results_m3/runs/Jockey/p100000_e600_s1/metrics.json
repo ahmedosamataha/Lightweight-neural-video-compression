@@ -1,0 +1,16 @@
+{
+ "clip": "Jockey",
+ "size": 100000,
+ "params": 100173,
+ "width": 9,
+ "mlp_hidden": 18,
+ "epochs": 600,
+ "seed": 1,
+ "train_s": 888.8,
+ "mse_rgb": 0.003906238011808859,
+ "unrounded": {
+  "psnr_y": 26.467,
+  "psnr_yuv": 28.127,
+  "ssim": 0.789264
+ }
+}

@@ -1,0 +1,27 @@
+[
+ {
+  "kind": "sensitivity",
+  "finetune_s": 206.9,
+  "bytes": 67167,
+  "kbps": 179.11,
+  "psnr_y": 33.804,
+  "psnr_yuv": 35.056,
+  "ssim": 0.923262
+ },
+ {
+  "kind": "tensor6",
+  "finetune_s": 209.0,
+  "bytes": 54912,
+  "kbps": 146.43,
+  "psnr_y": 32.862,
+  "psnr_yuv": 34.188,
+  "ssim": 0.913752
+ },
+ {
+  "kind": "control",
+  "finetune_s": 139.1,
+  "psnr_y": 34.389,
+  "psnr_yuv": 35.593,
+  "ssim": 0.928433
+ }
+]

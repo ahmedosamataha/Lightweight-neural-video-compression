@@ -1,0 +1,16 @@
+{
+ "clip": "HoneyBee",
+ "size": 50000,
+ "params": 49179,
+ "width": 6,
+ "mlp_hidden": 14,
+ "epochs": 600,
+ "seed": 0,
+ "train_s": 611.1,
+ "mse_rgb": 0.001464485203743809,
+ "unrounded": {
+  "psnr_y": 31.333,
+  "psnr_yuv": 32.606,
+  "ssim": 0.872894
+ }
+}

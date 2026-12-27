@@ -1,0 +1,130 @@
+[
+ {
+  "scheme": "tensor",
+  "level": 8,
+  "bytes": 171758,
+  "kbps": 458.02,
+  "psnr_y": 28.884,
+  "psnr_yuv": 30.484,
+  "ssim": 0.829109,
+  "kbps_m2_format": 456.77
+ },
+ {
+  "scheme": "tensor",
+  "level": 7,
+  "bytes": 146149,
+  "kbps": 389.73,
+  "psnr_y": 28.724,
+  "psnr_yuv": 30.349,
+  "ssim": 0.826306
+ },
+ {
+  "scheme": "tensor",
+  "level": 6,
+  "bytes": 120590,
+  "kbps": 321.57,
+  "psnr_y": 27.895,
+  "psnr_yuv": 29.664,
+  "ssim": 0.817685,
+  "kbps_m2_format": 365.33
+ },
+ {
+  "scheme": "tensor",
+  "level": 5,
+  "bytes": 95076,
+  "kbps": 253.54,
+  "psnr_y": 25.792,
+  "psnr_yuv": 27.849,
+  "ssim": 0.784915
+ },
+ {
+  "scheme": "tensor",
+  "level": 4,
+  "bytes": 70473,
+  "kbps": 187.93,
+  "psnr_y": 21.925,
+  "psnr_yuv": 24.349,
+  "ssim": 0.681995
+ },
+ {
+  "scheme": "channel",
+  "level": 8,
+  "bytes": 186147,
+  "kbps": 496.39,
+  "psnr_y": 28.91,
+  "psnr_yuv": 30.505,
+  "ssim": 0.829444
+ },
+ {
+  "scheme": "channel",
+  "level": 7,
+  "bytes": 160675,
+  "kbps": 428.47,
+  "psnr_y": 28.795,
+  "psnr_yuv": 30.409,
+  "ssim": 0.828245
+ },
+ {
+  "scheme": "channel",
+  "level": 6,
+  "bytes": 135051,
+  "kbps": 360.14,
+  "psnr_y": 28.23,
+  "psnr_yuv": 29.942,
+  "ssim": 0.822738
+ },
+ {
+  "scheme": "channel",
+  "level": 5,
+  "bytes": 109340,
+  "kbps": 291.57,
+  "psnr_y": 26.587,
+  "psnr_yuv": 28.555,
+  "ssim": 0.805927
+ },
+ {
+  "scheme": "channel",
+  "level": 4,
+  "bytes": 83514,
+  "kbps": 222.7,
+  "psnr_y": 23.068,
+  "psnr_yuv": 25.467,
+  "ssim": 0.749645
+ },
+ {
+  "scheme": "sensitivity",
+  "level": 0.03,
+  "bytes": 155314,
+  "kbps": 414.17,
+  "psnr_y": 28.815,
+  "psnr_yuv": 30.426,
+  "ssim": 0.828438
+ },
+ {
+  "scheme": "sensitivity",
+  "level": 0.1,
+  "bytes": 133815,
+  "kbps": 356.84,
+  "psnr_y": 28.453,
+  "psnr_yuv": 30.129,
+  "ssim": 0.824762
+ },
+ {
+  "scheme": "sensitivity",
+  "level": 0.3,
+  "bytes": 112570,
+  "kbps": 300.19,
+  "psnr_y": 27.639,
+  "psnr_yuv": 29.441,
+  "ssim": 0.815586
+ },
+ {
+  "scheme": "sensitivity",
+  "level": 1.0,
+  "bytes": 92581,
+  "kbps": 246.88,
+  "psnr_y": 25.557,
+  "psnr_yuv": 27.668,
+  "ssim": 0.789205
+ }
+]

@@ -1,0 +1,11 @@
+[
+ {
+  "kind": "sensitivity",
+  "finetune_s": 151.0,
+  "bytes": 13394,
+  "kbps": 35.72,
+  "psnr_y": 22.387,
+  "psnr_yuv": 24.372,
+  "ssim": 0.73354
+ }
+]
