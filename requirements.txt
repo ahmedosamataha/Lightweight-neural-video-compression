@@ -1,7 +1,10 @@
-# Minimum versions. The exact versions of each run are written to
-# results/requirements_used.txt and will be pinned here after the M2 runs.
-# For an NVIDIA GPU, install the CUDA build of torch (see README).
-torch>=2.2
-numpy>=1.26
-pillow>=10.0
-matplotlib>=3.8
+# Versions used for the M2 results (Python 3.10.11, Windows 11, NVIDIA RTX A2000 Laptop GPU).
+# The M3 run used Python 3.13.1; its exact package versions are in results_m3/requirements_used.txt.
+# torch: on an NVIDIA GPU install the CUDA build, for example
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0
+numpy==2.2.6
+pillow==12.3.0
+matplotlib==3.10.9
+# optional, only if ffmpeg is not installed on the system
+imageio-ffmpeg==0.8.2
