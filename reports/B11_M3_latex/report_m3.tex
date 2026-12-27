@@ -1,0 +1,659 @@
+\documentclass[11pt]{article}
+
+% ============================================================
+% Milestone 3 -- Final Report
+% Project B11: Lightweight Neural Video Compression for a Single Clip
+% Built from the course template (project-instructions, Section 6.3).
+% ============================================================
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[round]{natbib}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usetikzlibrary{positioning, arrows.meta, fit}
+
+\definecolor{plotca}{HTML}{9A9890}
+\definecolor{plotcb}{HTML}{3F3E3A}
+\definecolor{plotcc}{HTML}{85B7EB}
+\definecolor{plotcd}{HTML}{185FA5}
+\definecolor{plotcm}{HTML}{E8A48C}
+\definecolor{plotco}{HTML}{D85A30}
+\pgfplotsset{
+  base/.style={width=0.99\linewidth, height=6.6cm, grid=major, grid style={gray!20},
+    tick label style={font=\footnotesize}, label style={font=\small}, title style={font=\small},
+    legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.85, text opacity=1},
+    legend cell align=left, ylabel={YUV-PSNR (dB)}},
+  rate/.style={base, xlabel={Bitrate (kbps, log scale)}, log ticks with fixed point,
+    xtick={25,50,100,200,400}},
+}
+\newcommand{\panel}[1]{\includegraphics[width=0.243\linewidth]{figures/#1.jpg}}
+
+\title{\LARGE Lightweight Neural Video Compression for Short Clips:\\
+Overfitting a Tiny Network versus x264 and x265 \\[4pt]
+\large Final Report}
+\author{
+  Ahmed Osama Mohamed Taha\\ \small 2400044 \and
+  Mohamed Alharouni\\ \small 2400497 \and
+  Aly Ihab Ahmed Ahmed\\ \small 2400021
+}
+\date{Milestone 3 \\{} CSE 681 --- Digital Image Processing \& Video Processing}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We test whether a very small neural network, trained to reproduce one short video, can
+work as a video codec on a laptop. The network maps a frame number to a full frame, so its
+weights are the compressed file. We train NeRV-style networks with 26k to 206k parameters
+on two 3-second UVG clips at 960$\times$540, round the weights, fine-tune the networks with
+the rounding switched on, and compare them with x264 and x265 using the same reference
+video and the same PSNR routine. The outcome depends on the content. On the fast-moving
+Jockey clip, our codec needs on average 26\% fewer bits than x264 at constant quality, and
+it is better than x264 with the veryslow preset and PSNR tuning below about 260\,kbps. x265
+with the same settings is still clearly ahead. On the almost static HoneyBee clip,
+our codec needs 82\% more bits than x264. The ablations show that fine-tuning with rounded
+weights accounts for most of the 13 to 26\% saving over our earlier version, while the way
+the rounding grid is chosen hardly matters. Encoding takes 11 to 22 minutes per clip, and
+decoding runs at 70 to 164 frames per second on a laptop GPU. The approach is useful only
+where its fixed cost pays off: difficult content at very low bitrates.
+\end{abstract}
+
+% ------------------------------------------------------------
+\section{Introduction}
+\label{sec:intro}
+Video codecs such as H.264 \citep{wiegand2003h264} and H.265 \citep{sullivan2012hevc}
+describe a video through motion vectors, transform coefficients and entropy coding, and
+have been refined for decades. A newer idea is to train a neural network to reproduce one
+particular video and to send the network instead of the video \citep{chen2021nerv}.
+Encoding is then training, decoding is one forward pass per frame, and the file size is set
+by the number of weights and the precision at which they are stored.
+
+Many published codecs of this kind use networks with millions of weights and long training on
+strong GPUs. We ask what is left of the idea at a scale that fits a laptop: networks of 26k
+to 206k weights, clips of 3 seconds, and 10 to 20 minutes of training. The project applies
+the course material on image and video compression, namely rate--distortion analysis,
+quantization, entropy coding and PSNR, to a learned representation.
+
+We built a complete codec that writes a self-contained file and decodes it without access to
+the original. We compared it with x264 and x265, both with default settings and with the
+veryslow preset tuned for PSNR, and we ran ablations on weight rounding, fine-tuning and
+training length. The main findings are:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item The result depends on motion. On Jockey our codec beats x264 below about 260\,kbps;
+        on HoneyBee x264 is better at every bitrate.
+  \item x265 with strong settings beats our codec on both clips wherever the two can be
+        compared.
+  \item Fine-tuning the network with rounded weights is the step that helps most. Three
+        different ways of choosing the rounding grid gave almost the same result.
+  \item Encoding is roughly a thousand times slower than x264 with default settings, and decoding needs a GPU to be
+        comfortably faster than real time.
+\end{itemize}
+
+% ------------------------------------------------------------
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Networks that memorize a signal.}
+SIREN \citep{sitzmann2020siren} showed that a small network with periodic activations can
+represent an image in fine detail. COIN \citep{dupont2021coin} used this for compression by
+storing the quantized weights of a network fitted to one image.
+\citet{strumpler2022inr} extended the idea to a full pipeline with quantization, retraining
+of the quantized network, and entropy coding. Our fine-tuning step follows the same
+principle, applied to video.
+
+\paragraph{Video.}
+NeRV \citep{chen2021nerv} predicts a whole frame from its index with a convolutional
+decoder, which avoids evaluating the network once per pixel. Our network is a much smaller
+version of this design. HNeRV \citep{chen2023hnerv} adds a small learned embedding per
+frame, so that part of the content is stored outside the weights. HiNeRV
+\citep{kwan2023hinerv} combines hierarchical feature grids with pruning and quantization and
+reports a 72\% bitrate saving over HNeRV on the UVG dataset.
+
+\paragraph{Lightweight codecs.}
+C3 \citep{kim2024c3} fits a small model to each image or video and reaches the
+rate--distortion performance of a much heavier neural codec on UVG with fewer than 5,000
+multiply--accumulate operations (MACs) per pixel. NVRC-Lite \citep{kwan2025nvrclite} saves
+up to 21\% bitrate over C3, but still needs 17\% more than x265 with the veryslow preset on
+UVG. Even the best lightweight methods are therefore only close to a well-configured
+conventional codec, which is a useful reference point for our results. DCVC-RT
+\citep{jia2025dcvcrt} takes a different route: one network is trained on a large dataset and
+used for all videos, which gives real-time coding but needs far more training than we could
+afford.
+
+% ------------------------------------------------------------
+\section{Method}
+\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt, fill=#1},
+  box/.default=white,
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  node distance=4mm
+]
+\node[box=gray!10] (t)   {Frame\\index $t$};
+\node[box=blue!8, right=of t]   (pe)  {Positional\\encoding};
+\node[box=blue!8, right=of pe]  (mlp) {MLP\\2 layers};
+\node[box=blue!8, right=of mlp] (fm)  {$2w$ maps\\$9{\times}16$};
+\node[box=orange!12, right=of fm]  (u1) {Up $\times5$\\$45{\times}80$};
+\node[box=orange!12, right=of u1]  (u2) {Up $\times3$\\$135{\times}240$};
+\node[box=orange!12, right=of u2]  (u3) {Up $\times2$\\$270{\times}480$};
+\node[box=orange!12, right=of u3]  (u4) {Up $\times2$\\$540{\times}960$};
+\node[box=green!10, right=of u4]   (out) {RGB\\frame};
+\foreach \a/\b in {t/pe,pe/mlp,mlp/fm,fm/u1,u1/u2,u2/u3,u3/u4,u4/out} \draw[arr] (\a) -- (\b);
+\node[draw, dashed, rounded corners=2pt, fit=(mlp)(fm)(u1)(u2)(u3)(u4), inner sep=5pt] (net) {};
+\node[box=white, below=9mm of fm] (r) {Round and\\fine-tune};
+\node[box=white, right=8mm of r] (l) {LZMA};
+\node[box=gray!10, right=8mm of l] (f) {File\\13--133\,KB};
+\draw[arr] (net.south -| r) -- (r); \draw[arr] (r) -- (l); \draw[arr] (l) -- (f);
+\end{tikzpicture}
+\caption{The codec. The network turns a frame index into a frame. Its weights (dashed box)
+are rounded, fine-tuned and compressed, and the resulting file is the compressed video. Each
+``Up'' block is a 3$\times$3 convolution, PixelShuffle and GELU.}
+\label{fig:arch}
+\end{figure}
+
+\paragraph{Network.}
+Figure~\ref{fig:arch} shows the codec. The frame index is scaled to $t \in [0,1]$ and
+expanded to 80 values, $\sin(1.25^k \pi t)$ and $\cos(1.25^k \pi t)$ for $k = 0,\dots,39$. A
+two-layer MLP with hidden size $h$ and GELU activations produces $2w \cdot 9 \cdot 16$
+values, which are reshaped into $2w$ feature maps of size $9 \times 16$. Four blocks, each a
+3$\times$3 convolution followed by PixelShuffle \citep{shi2016espcn} and GELU, enlarge them
+by factors 5, 3, 2 and 2 with $w$ output channels. A last 3$\times$3 convolution and a
+sigmoid give the $540 \times 960$ RGB frame. We use four sizes: $(w,h) = (4,12)$, $(6,14)$,
+$(9,18)$ and $(13,26)$, with 25,875, 49,179, 100,173 and 206,001 parameters. We call them
+26k, 49k, 100k and 206k.
+
+\paragraph{Training.}
+The loss is the mean squared error between the output and the RGB frames. We use Adam
+\citep{kingma2015adam} with 2 frames per step, 600 epochs over the 90 frames (27,000 steps),
+a peak learning rate of $2 \times 10^{-3}$, a linear warm-up over the first 30 epochs, and
+cosine decay to zero.
+
+\paragraph{Rounding the weights.}
+In M2 every weight tensor was rounded to $2^b$ evenly spaced levels between its minimum and
+maximum (\emph{per tensor}). Here we also test one grid per output channel of each
+convolution (\emph{per channel}) and a third method, \emph{by sensitivity}, in which each
+tensor gets its own step size according to how much rounding it changes the picture. To
+measure this, the encoder rounds one tensor at a time with step sizes from fine to coarse and
+records the change of the output over 15 frames. It then picks the steps so that each weight
+adds about the same error, and scales all of them together until the rounded network adds a
+chosen error $\alpha E$, where $E$ is the training error of the unrounded network. We use
+$\alpha = 0.3$ for the final codec, which corresponds to a loss of about 1.1\,dB in RGB
+before fine-tuning. The value was chosen in pilot tests before the final runs.
+
+\paragraph{Fine-tuning.}
+After rounding, we train for 100 more epochs. The forward pass uses the rounded weights, and
+the gradient is passed through the rounding step unchanged \citep{bengio2013ste}. The
+learning rate starts at $10^{-3}$ and decays to zero with a cosine schedule. The rounding
+grid stays fixed.
+
+\paragraph{File format.}
+The file holds a 12-byte header with the network shape and frame count, the grid of each
+tensor, and the rounded weights compressed with LZMA. Each weight is stored as one byte
+before LZMA. A tensor that needs more than 256 levels uses two bytes; this can happen with
+the sensitivity method in small layers near the output, where a tiny error shifts the whole
+picture. The decoder needs nothing except this file.
+
+% ------------------------------------------------------------
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Dataset}
+We use two sequences of the UVG dataset \citep{mercat2020uvg}: HoneyBee, an almost static
+close-up of flowers, and Jockey, a horse race with fast camera and object motion. We take the
+first 3 seconds of the 1080p, 8-bit version, keep every fourth frame (30\,fps) and scale to
+960$\times$540 with a Lanczos filter in FFmpeg \citep{ffmpeg}. This gives 90 frames per
+clip, stored as YUV 4:2:0; this file is the reference for every measurement. The clips were
+chosen for their contrast in motion. The sequences are licensed under CC BY-NC 3.0. There is
+no train/test split: a per-clip codec is meant to memorize the clip it encodes, as in NeRV
+and C3.
+
+\subsection{Baselines}
+We compare with x264 \citep{x264} and x265 \citep{x265} through FFmpeg 7.1:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item x264 at constant quality (CRF 18 to 51), preset \texttt{medium}. This is our main
+        baseline from M1 and M2.
+  \item x264 and x265 with two-pass encoding at ten target bitrates from 25 to 650\,kbps, with
+        preset \texttt{medium} and default tuning.
+  \item The same with preset \texttt{veryslow} and tuning for PSNR. This is the hardest
+        comparison for us, because our network is trained for squared error, which is what PSNR
+        measures.
+\end{itemize}
+The encoders do not always hit the target, so we always use the size of the file they wrote.
+
+\subsection{Metrics and Protocol}
+Bitrate is file size divided by the clip length of 3\,s. The headline metric is PSNR over
+the clip with Y, U and V weighted 6:1:1. Our frames are converted from RGB to YUV 4:2:0 and
+measured with the same function as x264 and x265. SSIM \citep{wang2004ssim} is a second
+metric. To compare at our bitrates we interpolate the other codec's curve linearly in PSNR
+against log bitrate. We also report the BD-rate \citep{bjontegaard2001}, the average bitrate
+difference at equal PSNR over the range that both curves cover, with monotone cubic
+interpolation; a negative value means that our codec needs fewer bits. Encodes that a cheaper
+encode of the same codec already matches or beats are left out of these curves.
+
+All M3 results were produced on one laptop (Intel Core i7-12800H, NVIDIA RTX A2000 with
+8\,GB, Windows 11, Python 3.13, PyTorch 2.11). The random seed is 0; the 100k network was
+trained with two more seeds. Code, settings and results are available at
+\url{https://github.com/ahmedosamataha/Lightweight-neural-video-compression}.
+
+\paragraph{Corrections to the progress report.}
+Three details in M2 were not fair or not accurate, and the numbers here replace them. First,
+each x264 file contained 690 bytes of text with the encoder settings, which we now remove.
+Second, the decoding speed we gave for x264 (265 to 439\,fps) was mostly the start-up time of
+FFmpeg. Third, our 6-bit weights were packed tightly before LZMA, which hides the statistics
+that LZMA relies on; storing one byte per weight makes these files 12 to 15\% smaller.
+
+% ------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+\begin{table}[t]
+\centering
+\caption{Our final codec. The last three columns give our PSNR minus that of the other codec at
+the same bitrate, in dB; positive means ours is better. A dash means the other codec did not
+reach a bitrate this low. CRF is the medium preset at constant quality; the
+veryslow encodes are two-pass with PSNR tuning.}
+\label{tab:main}
+\small
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+& & & & & & \multicolumn{3}{c}{\textbf{PSNR difference to}} \\
+\cmidrule(l){7-9}
+\textbf{Clip} & \textbf{Net} & \textbf{KB} & \textbf{kbps} & \textbf{PSNR} & \textbf{SSIM} &
+\textbf{\shortstack[r]{x264\\CRF}} & \textbf{\shortstack[r]{x264\\veryslow}} & \textbf{\shortstack[r]{x265\\veryslow}} \\
+\midrule
+HoneyBee & 26k & 16.6 & 45 & 29.94 & 0.804 & $-1.65$ & $-3.14$ & $-4.60$ \\
+         & 49k & 32.7 & 89 & 32.23 & 0.867 & $-2.61$ & $-3.73$ & $-6.40$ \\
+         & 100k & 65.6 & 179 & 35.06 & 0.923 & $-3.17$ & $-4.58$ & $-6.99$ \\
+         & 206k & 132.5 & 362 & 37.58 & 0.953 & $-3.66$ & $-4.97$ & $-6.46$ \\
+\midrule
+Jockey   & 26k & 13.1 & 36 & 24.37 & 0.734 & -- & -- & -- \\
+         & 49k & 24.8 & 68 & 25.67 & 0.752 & -- & -- & -- \\
+         & 100k & 53.9 & 147 & 27.70 & 0.783 & -- & $+3.11$ & $-2.98$ \\
+         & 206k & 112.6 & 307 & 30.08 & 0.825 & $+0.07$ & $-1.07$ & $-4.32$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{BD-rate of our final codec against each baseline (\%, positive means we need more bits)
+and the PSNR range it covers. The value for x265 veryslow on Jockey covers only 15\% of our
+curve and is a rough indication.}
+\label{tab:bd}
+\small
+\begin{tabular}{@{}lrlrl@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{HoneyBee}} & \multicolumn{2}{c}{\textbf{Jockey}} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\textbf{Compared with} & \textbf{BD-rate} & \textbf{Range (dB)} & \textbf{BD-rate} & \textbf{Range (dB)} \\
+\midrule
+x264 medium, CRF & $+82$ & 29.9--37.6 & $-26$ & 26.5--30.1 \\
+x264 medium, two-pass & $+91$ & 29.9--37.6 & $-46$ & 24.4--30.1 \\
+x264 veryslow, PSNR-tuned & $+133$ & 29.9--37.6 & $-40$ & 24.4--30.1 \\
+x265 medium, two-pass & $+205$ & 32.0--37.6 & $+3$ & 24.4--30.1 \\
+x265 veryslow, PSNR-tuned & $+223$ & 30.0--37.6 & $+102$ & 29.2--30.1 \\
+\midrule
+Our M2 codec (8-bit, no fine-tuning) & $-13$ & 30.0--37.6 & $-26$ & 24.7--30.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.495\linewidth}
+\begin{tikzpicture}
+\begin{axis}[xmode=log, rate, title={HoneyBee}, xmin=19, xmax=700, ymin=26, ymax=46]
+\addplot[plotca, thick, mark=*, mark size=1.3pt] coordinates { (22.38,28.117) (28.93,29.037) (39.90,30.908) (53.99,32.499) (89.23,34.844) (149.99,37.390) (263.00,40.040) (509.60,42.527) (1302.77,44.530) };
+\addplot[plotcb, thick, mark=*, mark size=1.3pt] coordinates { (21.47,27.246) (32.75,30.834) (46.21,33.199) (65.01,34.581) (95.91,36.276) (132.22,38.364) (190.86,39.908) (280.95,41.676) (408.71,42.960) (613.13,44.015) };
+\addplot[plotcc, thick, mark=triangle*, mark size=1.6pt] coordinates { (37.71,32.013) (55.38,34.739) (71.33,36.552) (96.79,38.261) (122.05,39.515) (158.74,40.803) (208.00,41.719) (292.07,42.508) (412.55,43.303) (601.85,44.056) };
+\addplot[plotcd, thick, mark=triangle*, mark size=1.6pt] coordinates { (22.87,29.982) (41.30,33.960) (95.44,39.046) (126.35,40.465) (178.73,42.038) (216.62,42.704) (295.76,43.569) (410.71,44.321) (599.85,44.998) };
+\addplot[plotcm, thick, dashed, mark=square*, mark size=1.6pt, mark options=solid] coordinates { (55.77,30.031) (106.30,32.384) (209.55,35.234) (438.87,37.583) };
+\addplot[plotco, very thick, mark=square*, mark size=1.8pt] coordinates { (45.40,29.936) (89.21,32.233) (179.11,35.056) (361.89,37.576) };
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.495\linewidth}
+\begin{tikzpicture}
+\begin{axis}[xmode=log, rate, title={Jockey}, xmin=30, xmax=700, ymin=19.5, ymax=38.5, legend to name=rdlegend, legend columns=6,
+  legend style={font=\scriptsize, draw=none, /tikz/every even column/.append style={column sep=6pt}}]
+\addplot[plotca, thick, mark=*, mark size=1.3pt] coordinates { (186.37,26.528) (213.48,27.433) (266.11,28.981) (326.06,30.433) (484.55,32.863) (770.75,35.282) (1287.35,37.767) (2251.66,40.378) (4217.43,43.009) };
+\addplot[plotcb, thick, mark=*, mark size=1.3pt] coordinates { (89.94,20.025) (106.97,21.826) (117.23,22.285) (132.76,23.683) (133.06,23.761) (212.25,27.584) (304.80,31.092) (424.16,33.408) (603.28,35.259) };
+\addplot[plotcc, thick, mark=triangle*, mark size=1.6pt] coordinates { (88.40,23.435) (98.31,24.838) (106.65,26.540) (110.72,27.428) (158.73,30.059) (214.42,31.266) (309.42,32.844) (428.64,34.247) (625.08,35.876) };
+\addplot[plotcd, thick, mark=triangle*, mark size=1.6pt] coordinates { (123.36,29.223) (126.73,29.278) (161.19,31.516) (215.16,32.869) (308.86,34.421) (432.29,35.926) (626.78,37.526) };
+\addplot[plotcm, thick, dashed, mark=square*, mark size=1.6pt, mark options=solid] coordinates { (58.76,24.707) (111.10,26.094) (222.23,28.075) (456.77,30.484) };
+\addplot[plotco, very thick, mark=square*, mark size=1.8pt] coordinates { (35.72,24.372) (67.70,25.674) (147.30,27.699) (307.49,30.082) };
+\legend{x264 CRF, x264 veryslow, x265 medium, x265 veryslow, Ours (M2), Ours (final)}
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\\[2pt]\pgfplotslegendfromname{rdlegend}
+\caption{Rate--distortion curves (log bitrate axis). Our four points are
+the four network sizes. On HoneyBee every other codec is above ours. On Jockey our curve lies
+above x264 at low bitrates, crosses x264 veryslow near 260\,kbps, and stays below x265 veryslow.}
+\label{fig:rd}
+\end{figure}
+
+\paragraph{HoneyBee.}
+Tables~\ref{tab:main} and~\ref{tab:bd} and Figure~\ref{fig:rd} show the comparison. On
+HoneyBee all conventional codecs are better than ours at every bitrate. Our codec needs 82\%
+more bits than x264 at constant quality and about three times as many as x265. The gap in PSNR
+is smallest at 45\,kbps (1.7\,dB against x264 CRF) and grows to 3.7\,dB at 362\,kbps.
+
+\paragraph{Jockey.}
+On Jockey our codec needs 26\% fewer bits than x264 at constant quality, measured over the
+range from 26.5 to 30.1\,dB. The 206k network at 307\,kbps is level with x264 CRF, and the
+smaller networks are ahead. Against x264 with the veryslow preset and PSNR tuning, our codec is
+3.1\,dB better at 147\,kbps and 1.1\,dB worse at 307\,kbps; the curves cross near 260\,kbps.
+
+The average of $-40$\% against this strongest x264 setting looks better than the comparison
+really is. Below about 200\,kbps, x264 has reached its coarsest quantization on this clip and
+its quality collapses: asked for 25\,kbps, it wrote 90\,kbps at 20.0\,dB. Much of the average
+comes from this region, where nobody would use x264 at this resolution. The crossing point is
+the more useful number.
+
+x265 is a different matter. With default settings it is about equal to our codec on average
+($+3$\%), but ahead of it above 110\,kbps. With the veryslow preset it is 3.0\,dB better than
+ours at 147\,kbps and 4.3\,dB better at 307\,kbps. It did not go below 123\,kbps on this clip,
+so our two smallest networks, at 36 and 68\,kbps, have no counterpart there. SSIM gives the same
+picture as PSNR: the BD-rate computed with SSIM is $-34$\% against x264 CRF on Jockey and
+$+62$\% on HoneyBee.
+
+\paragraph{Why the two clips differ.}
+The size of our file depends mainly on the network, not on the content. The same network costs
+147\,kbps on Jockey and 179\,kbps on HoneyBee, although Jockey is far harder. x264 and x265
+save bits by copying from earlier frames, which works very well when nothing moves and poorly
+when everything does. At equal CRF, x264 needs 3 to 8 times more bits for Jockey than for
+HoneyBee. Our codec pays a fixed price and lets the quality drop instead (27.7 against
+35.1\,dB for the 100k network). That is a bad deal on easy content and a good one on hard
+content at low bitrates.
+
+\begin{figure}[t]
+\centering
+\panel{Jockey_original}\hfill\panel{Jockey_x264}\hfill\panel{Jockey_x265}\hfill\panel{Jockey_ours}\\[2pt]
+\panel{Jockey_original_zoom}\hfill\panel{Jockey_x264_zoom}\hfill\panel{Jockey_x265_zoom}\hfill\panel{Jockey_ours_zoom}\\[8pt]
+\panel{HoneyBee_original}\hfill\panel{HoneyBee_x264}\hfill\panel{HoneyBee_x265}\hfill\panel{HoneyBee_ours}\\[2pt]
+\panel{HoneyBee_original_zoom}\hfill\panel{HoneyBee_x264_zoom}\hfill\panel{HoneyBee_x265_zoom}\hfill\panel{HoneyBee_ours_zoom}
+\caption{Frame 45 of Jockey (top) and HoneyBee (bottom), each with an enlarged part. From left to
+right: original, x264 veryslow, x265 veryslow, ours (100k network). Jockey: x264 at 133\,kbps
+and 23.8\,dB, x265 at 161\,kbps and 31.5\,dB, ours at 147\,kbps and 27.7\,dB. HoneyBee: x264 at
+191\,kbps and 39.9\,dB, x265 at 179\,kbps and 42.0\,dB, ours at 179\,kbps and 35.1\,dB. PSNR is
+the average over the clip. We used the encode closest to our bitrate.}
+\label{fig:frames}
+\end{figure}
+
+\paragraph{Visual quality.}
+Figure~\ref{fig:frames} shows one frame of each clip. On Jockey, x264 breaks into blocks and the
+rider can hardly be recognized. Our frame keeps the overall scene, the fence and the colors, but
+the horse and rider are blurred, the yellow cap is lost, and a faint grid pattern is visible.
+x265 is clearly the best of the three: the rider is sharp and only the scoreboard is damaged. On
+HoneyBee all three are close to the original at normal viewing size. In the enlarged part our
+frame is softer, without block edges.
+
+\begin{table}[t]
+\centering
+\caption{Speed. Encoding is training plus fine-tuning, without the search for the rounding
+steps, which we did not time. Decoding speeds (frames per second) are the lowest and highest values
+over the two clips. The last column is the decoding cost of our networks.}
+\label{tab:speed}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Codec} & \textbf{Encoding} & \textbf{GPU (fps)} & \textbf{CPU (fps)} & \textbf{kMACs/pixel} \\
+\midrule
+Ours, 26k & 11--12 min & 103--164 & 21--99 & 0.30 \\
+Ours, 49k & 13 min & 102--148 & 16--82 & 0.59 \\
+Ours, 100k & 19 min & 88--113 & 8--40 & 1.21 \\
+Ours, 206k & 21--22 min & 70--100 & 7--22 & 2.37 \\
+\midrule
+x264 medium, two-pass & 1 s & -- & above 1,300 & -- \\
+x264 veryslow, two-pass & 1--4 s & -- & -- & -- \\
+x265 medium, two-pass & 2--5 s & -- & above 1,100 & -- \\
+x265 veryslow, two-pass & 11--79 s & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Speed.}
+Table~\ref{tab:speed} lists the times. Encoding a 3-second clip takes 11 to 22 minutes, against
+about 1 second for x264 and up to 79 seconds for x265 veryslow. On the GPU all four networks
+decode faster than real time (30\,fps). On the CPU our decoder is far slower than x264 and x265,
+which decode at more than 1,000\,fps, and it is not reliably real time: even the smallest network
+fell to 21\,fps on one clip. The CPU speeds vary by up to a factor of five between two networks of identical size. HoneyBee was
+measured directly after hours of training, so we suspect that the laptop was slowed down by heat;
+the numbers should be read as orders of magnitude. In arithmetic cost, our networks need 0.3 to
+2.4\,kMACs per pixel, less than the 4.4 reported for C3 and 7.8 for NVRC-Lite
+\citep{kwan2025nvrclite}, two codecs designed for 1080p video.
+
+\subsection{Ablation Studies}
+\label{sec:ablation}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.495\linewidth}
+\begin{tikzpicture}
+\begin{axis}[base, title={HoneyBee, 100k network}, xlabel={Bitrate (kbps)}, xmin=70, xmax=262, ymin=23, ymax=36.5, legend pos=south east]
+\addplot[plotcb, thick, mark=square*, mark size=1.6pt] coordinates { (78.03,23.595) (111.27,28.709) (143.09,32.498) (176.24,34.628) (209.38,35.234) };
+\addplot[plotcd, thick, mark=triangle*, mark size=1.8pt] coordinates { (95.54,25.285) (128.93,30.062) (160.69,33.357) (193.65,35.002) (226.58,35.394) };
+\addplot[plotco, thick, mark=*, mark size=1.6pt] coordinates { (150.53,32.903) (177.25,34.654) (216.05,35.267) (249.99,35.438) };
+\addplot[only marks, plotcb, mark=star, mark size=4pt, very thick] coordinates { (146.43,34.188) };
+\addplot[only marks, plotco, mark=star, mark size=4pt, very thick] coordinates { (179.11,35.056) };
+\addplot[gray, dotted, thick, domain=70:262, samples=2] { 35.538 };
+\legend{per tensor, per channel, by sensitivity, {6-bit, fine-tuned}, {sensitivity, fine-tuned}, unrounded}
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.495\linewidth}
+\begin{tikzpicture}
+\begin{axis}[base, title={Jockey, 100k network}, xlabel={Bitrate (kbps)}, xmin=85, xmax=252, ymin=22, ymax=28.8]
+\addplot[plotcb, thick, mark=square*, mark size=1.6pt] coordinates { (92.53,22.537) (123.48,25.780) (156.66,27.376) (189.98,27.912) (223.15,28.075) };
+\addplot[plotcd, thick, mark=triangle*, mark size=1.8pt] coordinates { (109.57,23.233) (142.42,26.146) (175.74,27.487) (208.86,27.943) (241.82,28.088) };
+\addplot[plotco, thick, mark=*, mark size=1.6pt] coordinates { (119.71,25.352) (145.37,27.043) (170.34,27.707) (199.49,27.991) };
+\addplot[only marks, plotcb, mark=star, mark size=4pt, very thick] coordinates { (158.07,27.830) };
+\addplot[only marks, plotco, mark=star, mark size=4pt, very thick] coordinates { (147.30,27.699) };
+\addplot[gray, dotted, thick, domain=85:252, samples=2] { 28.129 };
+\end{axis}
+\end{tikzpicture}
+\end{subfigure}
+\caption{Rounding the weights of one trained network in three ways (same legend for both). The
+points per tensor and per channel are 4, 5, 6, 7 and 8 bits; by sensitivity they are
+$\alpha = 1$, 0.3, 0.1 and 0.03. Stars show the network after fine-tuning.}
+\label{fig:round}
+\end{figure}
+
+\paragraph{How the weights are rounded.}
+Figure~\ref{fig:round} compares the three ways of choosing the rounding grid on the same trained
+100k networks. Before fine-tuning, the sensitivity method and the simple grid per tensor give the
+same curve (BD-rate of the sensitivity method against the simple grid: 0.0\% on HoneyBee and
+$-0.7$\% on Jockey). One grid per channel is slightly worse ($+5.8$\% and $+10.6$\%), because the
+finer grids make the weights harder to compress. We had expected the sensitivity method to be
+clearly better, since layers near the output are much more sensitive than others. On these
+networks this advantage is too small to matter. Precision does matter: on HoneyBee, 6 bits cost
+3.0\,dB for the 100k network and 5 bits cost 6.8\,dB.
+
+\begin{table}[t]
+\centering
+\caption{Effect of rounding and fine-tuning on the 100k network (kbps and YUV-PSNR in dB).}
+\label{tab:ft}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{HoneyBee}} & \multicolumn{2}{c}{\textbf{Jockey}} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\textbf{Weights} & \textbf{kbps} & \textbf{PSNR} & \textbf{kbps} & \textbf{PSNR} \\
+\midrule
+32-bit weights, no rounding & -- & 35.54 & -- & 28.13 \\
+32-bit, 100 more epochs (control) & -- & 35.59 & -- & 28.20 \\
+8-bit per tensor (M2 codec) & 209 & 35.23 & 223 & 28.07 \\
+6-bit per tensor & 143 & 32.50 & 157 & 27.38 \\
+6-bit per tensor, fine-tuned & 146 & 34.19 & 158 & 27.83 \\
+By sensitivity & 177 & 34.65 & 145 & 27.04 \\
+By sensitivity, fine-tuned (final) & 179 & 35.06 & 147 & 27.70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Fine-tuning.}
+Table~\ref{tab:ft} isolates the fine-tuning step. It recovers 1.7\,dB for the 6-bit network on
+HoneyBee and 0.4 to 0.7\,dB in the other three cases, at almost the same file size. The control,
+100 more epochs without rounding, improves the network by only 0.05 to 0.07\,dB, so the gain comes
+from training with the rounded weights and not from training longer. After fine-tuning, plain
+6-bit rounding is as good as the sensitivity method: both stars lie within 0.1\,dB of the
+rate--distortion curve of the final codec.
+
+Over all four sizes, the final codec needs 13\% fewer bits than our M2 codec on HoneyBee and
+26\% fewer on Jockey. Without fine-tuning, the same rounding saves only 0.3\% and 8\%.
+
+\begin{table}[t]
+\centering
+\caption{Training for 600 or 1,200 epochs. ``Rounded'' is 8 bits per tensor without fine-tuning
+(kbps / dB).}
+\label{tab:len}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Unrounded (dB)}} & \multicolumn{2}{c}{\textbf{Rounded (kbps / dB)}} & \multicolumn{2}{c}{\textbf{Training (min)}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+\textbf{Clip} & \textbf{Net} & \textbf{600} & \textbf{1,200} & \textbf{600} & \textbf{1,200} & \textbf{600} & \textbf{1,200} \\
+\midrule
+HoneyBee & 100k & 35.54 & 35.87 & 209 / 35.23 & 206 / 35.19 & 16 & 30 \\
+ & 206k & 37.81 & 38.27 & 439 / 37.58 & 423 / 37.64 & 18 & 34 \\
+Jockey & 100k & 28.13 & 28.62 & 223 / 28.07 & 214 / 28.50 & 15 & 30 \\
+ & 206k & 30.55 & 31.07 & 458 / 30.48 & 448 / 30.96 & 17 & 35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Training length.}
+Doubling the number of epochs improves the unrounded networks by 0.3 to 0.5\,dB
+(Table~\ref{tab:len}). After rounding to 8 bits, this gain remains on Jockey but almost
+disappears on HoneyBee, where the longer-trained networks lose more to rounding. The files become
+1 to 4\% smaller. Longer training helps, but it does not change any of the conclusions above.
+
+\paragraph{Random seeds.}
+Three seeds of the 100k network gave 35.54, 35.56 and 35.43\,dB on HoneyBee and 28.13, 28.13 and
+28.18\,dB on Jockey before rounding, a standard deviation of 0.07 and 0.03\,dB. The differences
+between codecs that we discuss are much larger than this.
+
+% ------------------------------------------------------------
+\section{Discussion \& Limitations}
+\label{sec:discussion}
+The approach works at laptop scale, but only in a narrow range. It beats x264 when the content is
+hard and the bitrate very low, and it does not beat a strong x265 on either clip. This agrees with
+the literature, where even much more advanced lightweight codecs need more bits than x265 with the
+veryslow preset \citep{kwan2025nvrclite}. The most useful property of the representation may be a
+practical one: every frame is drawn independently from its index, so the decoder can jump to any
+frame without decoding others.
+
+Our study has clear limits:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Two clips.} HoneyBee and Jockey were chosen as opposites. We cannot say where
+        between them the balance tips, or how general the Jockey result is.
+  \item \textbf{Fixed resolution.} At very low bitrates one would normally encode a smaller video
+        with x264 or x265 and enlarge it after decoding. We did not test this. It would probably
+        reduce or remove our advantage on Jockey at the lowest bitrates.
+  \item \textbf{Short clips.} With 3 seconds, the cost of the weights is spread over only 90
+        frames. Published codecs of this type are tested on hundreds of frames. We did not
+        measure how our codec behaves on longer clips.
+  \item \textbf{Metrics.} We used PSNR and SSIM and no viewing test. Our errors are blur and the
+        errors of x264 are blocks, and viewers may not judge them the way PSNR does.
+  \item \textbf{Speed.} Encoding is far too slow for most uses, and our speed measurements were
+        noisy (Section~\ref{sec:results}).
+  \item \textbf{Simple entropy coding.} LZMA is a general-purpose compressor. A probability model
+        trained together with the weights, as in recent codecs, should save more.
+  \item \textbf{Partly tested choices.} The value $\alpha = 0.3$ and the fine-tuning schedule were
+        set in small pilot tests and not optimized, and only the 100k network was trained with
+        several seeds.
+\end{itemize}
+
+% ------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+We built a neural video codec that stores a 3-second clip as 13 to 133\,KB of network weights and
+decodes it faster than real time on a laptop GPU. On fast-moving content it needs 26\% fewer bits
+than x264 at constant quality; on static content it needs 82\% more, and x265 with strong settings
+is better on both. Training the network with rounded weights was the most valuable improvement,
+while the choice of rounding grid made little difference. With more time we would test more and
+longer clips, compare against x264 and x265 at reduced resolution, and move part of the content from
+the weights into small per-frame embeddings, as in HNeRV.
+
+\section*{Individual Contributions}
+\label{sec:contributions}
+The project was done jointly. Ahmed Osama Mohamed Taha, Mohamed Alharouni and Aly Ihab Ahmed Ahmed
+worked together on the data preparation, the codec, the experiments, the evaluation and the
+reports, and contributed equally. Each of us can explain the whole pipeline.
+
+\paragraph{AI-tool disclosure.} The scripts and the first draft of this report were AI-assisted
+(Claude). All experiments were run by the team, and the team checked the reported numbers.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Additional Results}
+\label{sec:appendix}
+Table~\ref{tab:all} lists every x264 and x265 encode. With two-pass encoding, both codecs miss low
+targets, especially on Jockey, and some encodes come out larger and worse than others.
+
+\begin{table}[h]
+\centering
+\caption{All baseline encodes as kbps/dB (YUV-PSNR), sorted by bitrate.}
+\label{tab:all}
+\scriptsize
+\begin{tabular}{@{}llp{0.62\linewidth}@{}}
+\toprule
+\textbf{Clip} & \textbf{Codec} & \textbf{kbps/dB} \\
+\midrule
+HoneyBee & x264 medium, CRF & 22/28.1, 29/29.0, 40/30.9, 54/32.5, 89/34.8, 150/37.4, 263/40.0, 510/42.5, 1303/44.5 \\
+HoneyBee & x264 medium, two-pass & 23/28.3, 35/30.3, 51/32.5, 69/33.9, 99/35.5, 147/37.4, 207/39.0, 312/40.8, 449/42.2, 664/43.3 \\
+HoneyBee & x264 veryslow, PSNR-tuned & 21/27.2, 33/30.8, 46/33.2, 65/34.6, 96/36.3, 132/38.4, 191/39.9, 281/41.7, 409/43.0, 613/44.0 \\
+HoneyBee & x265 medium, two-pass & 38/32.0, 55/34.7, 71/36.6, 97/38.3, 122/39.5, 159/40.8, 208/41.7, 292/42.5, 413/43.3, 602/44.1 \\
+HoneyBee & x265 veryslow, PSNR-tuned & 23/30.0, 31/27.2, 41/34.0, 95/39.0, 126/40.5, 179/42.0, 217/42.7, 296/43.6, 411/44.3, 600/45.0 \\
+\midrule
+Jockey & x264 medium, CRF & 186/26.5, 213/27.4, 266/29.0, 326/30.4, 485/32.9, 771/35.3, 1287/37.8, 2252/40.4, 4217/43.0 \\
+Jockey & x264 medium, two-pass & 67/19.7, 91/21.7, 104/20.2, 113/20.2, 133/23.5, 138/23.9, 215/27.0, 340/30.3, 471/32.5, 669/34.4 \\
+Jockey & x264 veryslow, PSNR-tuned & 90/20.0, 107/21.8, 116/20.6, 117/22.3, 133/23.7, 133/23.8, 212/27.6, 305/31.1, 424/33.4, 603/35.3 \\
+Jockey & x265 medium, two-pass & 88/23.4, 89/22.0, 98/24.8, 107/26.5, 111/27.4, 159/30.1, 214/31.3, 309/32.8, 429/34.2, 625/35.9 \\
+Jockey & x265 veryslow, PSNR-tuned & 123/29.2, 127/29.3, 127/29.3, 127/29.3, 127/29.3, 161/31.5, 215/32.9, 309/34.4, 432/35.9, 627/37.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Settings of the final codec.}
+\label{tab:hyper}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Setting} & \textbf{Value} \\
+\midrule
+Training & 600 epochs, 2 frames per step, Adam, peak learning rate $2 \times 10^{-3}$ \\
+Learning-rate schedule & linear warm-up over 30 epochs, then cosine decay to 0 \\
+Rounding & by sensitivity, $\alpha = 0.3$, measured on 15 frames \\
+Fine-tuning & 100 epochs, learning rate $10^{-3}$ with cosine decay to 0 \\
+Lossless step & LZMA2, preset 9 extreme, $lc = lp = pb = 0$ \\
+Random seed & 0 (100k network also 1 and 2) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
