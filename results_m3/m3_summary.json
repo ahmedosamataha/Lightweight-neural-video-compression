@@ -1,0 +1,4871 @@
+{
+ "settings": {
+  "epochs": 600,
+  "finetune_epochs": 100,
+  "finetune_alpha": 0.3,
+  "lr": 0.002,
+  "batch": 2,
+  "targets": [
+   25,
+   40,
+   56,
+   80,
+   110,
+   160,
+   220,
+   320,
+   450,
+   650
+  ],
+  "crfs": [
+   18,
+   23,
+   28,
+   33,
+   38,
+   43,
+   46,
+   49,
+   51
+  ],
+  "resolution": "960x540",
+  "fps": 30
+ },
+ "environment": {
+  "python": "3.13.1",
+  "os": "Windows-11-10.0.26200-SP0",
+  "device": "cuda",
+  "gpu": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "cuda": "12.8",
+  "ffmpeg": "ffmpeg version 7.1-essentials_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers",
+  "packages": {
+   "torch": "2.11.0+cu128",
+   "numpy": "2.2.2",
+   "pillow": "12.2.0",
+   "matplotlib": "3.10.9",
+   "imageio-ffmpeg": "0.7.0"
+  }
+ },
+ "codecs": {
+  "x264_crf": "x264 medium, CRF",
+  "x264_medium": "x264 medium, two-pass",
+  "x264_best": "x264 veryslow, PSNR-tuned",
+  "x265_medium": "x265 medium, two-pass",
+  "x265_best": "x265 veryslow, PSNR-tuned"
+ },
+ "baseline": [
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_crf",
+   "setting": 18,
+   "bytes": 488540,
+   "kbps": 1302.77,
+   "psnr_y": 44.23,
+   "psnr_yuv": 44.53,
+   "ssim": 0.985588,
+   "encode_s": 0.76
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_crf",
+   "setting": 23,
+   "bytes": 191100,
+   "kbps": 509.6,
+   "psnr_y": 42.329,
+   "psnr_yuv": 42.527,
+   "ssim": 0.979096,
+   "encode_s": 0.68
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_crf",
+   "setting": 28,
+   "bytes": 98625,
+   "kbps": 263.0,
+   "psnr_y": 39.859,
+   "psnr_yuv": 40.04,
+   "ssim": 0.966256,
+   "encode_s": 0.6
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_crf",
+   "setting": 33,
+   "bytes": 56246,
+   "kbps": 149.99,
+   "psnr_y": 37.004,
+   "psnr_yuv": 37.39,
+   "ssim": 0.945034,
+   "encode_s": 0.59
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_crf",
+   "setting": 38,
+   "bytes": 33462,
+   "kbps": 89.23,
+   "psnr_y": 34.166,
+   "psnr_yuv": 34.844,
+   "ssim": 0.91264,
+   "encode_s": 0.55
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_crf",
+   "setting": 43,
+   "bytes": 20246,
+   "kbps": 53.99,
+   "psnr_y": 31.433,
+   "psnr_yuv": 32.499,
+   "ssim": 0.865771,
+   "encode_s": 0.55
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_crf",
+   "setting": 46,
+   "bytes": 14963,
+   "kbps": 39.9,
+   "psnr_y": 29.51,
+   "psnr_yuv": 30.908,
+   "ssim": 0.822272,
+   "encode_s": 0.54
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_crf",
+   "setting": 49,
+   "bytes": 10849,
+   "kbps": 28.93,
+   "psnr_y": 27.235,
+   "psnr_yuv": 29.037,
+   "ssim": 0.759431,
+   "encode_s": 0.54
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_crf",
+   "setting": 51,
+   "bytes": 8394,
+   "kbps": 22.38,
+   "psnr_y": 26.287,
+   "psnr_yuv": 28.117,
+   "ssim": 0.721975,
+   "encode_s": 0.54
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_medium",
+   "setting": 25,
+   "bytes": 8506,
+   "kbps": 22.68,
+   "psnr_y": 26.483,
+   "psnr_yuv": 28.302,
+   "ssim": 0.730094,
+   "encode_s": 0.86
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_medium",
+   "setting": 40,
+   "bytes": 13067,
+   "kbps": 34.85,
+   "psnr_y": 28.828,
+   "psnr_yuv": 30.318,
+   "ssim": 0.804552,
+   "encode_s": 0.89
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_medium",
+   "setting": 56,
+   "bytes": 18946,
+   "kbps": 50.52,
+   "psnr_y": 31.434,
+   "psnr_yuv": 32.489,
+   "ssim": 0.867573,
+   "encode_s": 0.9
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_medium",
+   "setting": 80,
+   "bytes": 25766,
+   "kbps": 68.71,
+   "psnr_y": 33.13,
+   "psnr_yuv": 33.921,
+   "ssim": 0.89753,
+   "encode_s": 0.89
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_medium",
+   "setting": 110,
+   "bytes": 37228,
+   "kbps": 99.27,
+   "psnr_y": 34.973,
+   "psnr_yuv": 35.526,
+   "ssim": 0.923825,
+   "encode_s": 0.89
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_medium",
+   "setting": 160,
+   "bytes": 54974,
+   "kbps": 146.6,
+   "psnr_y": 37.054,
+   "psnr_yuv": 37.401,
+   "ssim": 0.945767,
+   "encode_s": 0.95
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_medium",
+   "setting": 220,
+   "bytes": 77585,
+   "kbps": 206.89,
+   "psnr_y": 38.764,
+   "psnr_yuv": 38.963,
+   "ssim": 0.959109,
+   "encode_s": 0.94
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_medium",
+   "setting": 320,
+   "bytes": 117162,
+   "kbps": 312.43,
+   "psnr_y": 40.653,
+   "psnr_yuv": 40.789,
+   "ssim": 0.970922,
+   "encode_s": 0.97
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_medium",
+   "setting": 450,
+   "bytes": 168314,
+   "kbps": 448.84,
+   "psnr_y": 42.033,
+   "psnr_yuv": 42.192,
+   "ssim": 0.977706,
+   "encode_s": 1.0
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_medium",
+   "setting": 650,
+   "bytes": 248883,
+   "kbps": 663.69,
+   "psnr_y": 43.093,
+   "psnr_yuv": 43.293,
+   "ssim": 0.981929,
+   "encode_s": 1.03
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_best",
+   "setting": 25,
+   "bytes": 8051,
+   "kbps": 21.47,
+   "psnr_y": 25.314,
+   "psnr_yuv": 27.246,
+   "ssim": 0.682178,
+   "encode_s": 1.15
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_best",
+   "setting": 40,
+   "bytes": 12281,
+   "kbps": 32.75,
+   "psnr_y": 29.485,
+   "psnr_yuv": 30.834,
+   "ssim": 0.81592,
+   "encode_s": 1.17
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_best",
+   "setting": 56,
+   "bytes": 17328,
+   "kbps": 46.21,
+   "psnr_y": 32.368,
+   "psnr_yuv": 33.199,
+   "ssim": 0.876871,
+   "encode_s": 1.23
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_best",
+   "setting": 80,
+   "bytes": 24380,
+   "kbps": 65.01,
+   "psnr_y": 34.009,
+   "psnr_yuv": 34.581,
+   "ssim": 0.903647,
+   "encode_s": 1.31
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_best",
+   "setting": 110,
+   "bytes": 35966,
+   "kbps": 95.91,
+   "psnr_y": 35.926,
+   "psnr_yuv": 36.276,
+   "ssim": 0.928332,
+   "encode_s": 1.39
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_best",
+   "setting": 160,
+   "bytes": 49581,
+   "kbps": 132.22,
+   "psnr_y": 38.241,
+   "psnr_yuv": 38.364,
+   "ssim": 0.951276,
+   "encode_s": 1.45
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_best",
+   "setting": 220,
+   "bytes": 71571,
+   "kbps": 190.86,
+   "psnr_y": 39.877,
+   "psnr_yuv": 39.908,
+   "ssim": 0.963256,
+   "encode_s": 1.56
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_best",
+   "setting": 320,
+   "bytes": 105357,
+   "kbps": 280.95,
+   "psnr_y": 41.653,
+   "psnr_yuv": 41.676,
+   "ssim": 0.973966,
+   "encode_s": 2.02
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_best",
+   "setting": 450,
+   "bytes": 153266,
+   "kbps": 408.71,
+   "psnr_y": 42.899,
+   "psnr_yuv": 42.96,
+   "ssim": 0.979775,
+   "encode_s": 2.13
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x264_best",
+   "setting": 650,
+   "bytes": 229924,
+   "kbps": 613.13,
+   "psnr_y": 43.897,
+   "psnr_yuv": 44.015,
+   "ssim": 0.983562,
+   "encode_s": 2.27
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_medium",
+   "setting": 25,
+   "bytes": 14143,
+   "kbps": 37.71,
+   "psnr_y": 30.934,
+   "psnr_yuv": 32.013,
+   "ssim": 0.866352,
+   "encode_s": 1.54
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_medium",
+   "setting": 40,
+   "bytes": 20769,
+   "kbps": 55.38,
+   "psnr_y": 34.098,
+   "psnr_yuv": 34.739,
+   "ssim": 0.914215,
+   "encode_s": 1.56
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_medium",
+   "setting": 56,
+   "bytes": 26748,
+   "kbps": 71.33,
+   "psnr_y": 36.18,
+   "psnr_yuv": 36.552,
+   "ssim": 0.936716,
+   "encode_s": 1.61
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_medium",
+   "setting": 80,
+   "bytes": 36297,
+   "kbps": 96.79,
+   "psnr_y": 37.979,
+   "psnr_yuv": 38.261,
+   "ssim": 0.953894,
+   "encode_s": 1.62
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_medium",
+   "setting": 110,
+   "bytes": 45767,
+   "kbps": 122.05,
+   "psnr_y": 39.367,
+   "psnr_yuv": 39.515,
+   "ssim": 0.962963,
+   "encode_s": 1.72
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_medium",
+   "setting": 160,
+   "bytes": 59528,
+   "kbps": 158.74,
+   "psnr_y": 40.707,
+   "psnr_yuv": 40.803,
+   "ssim": 0.970785,
+   "encode_s": 1.74
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_medium",
+   "setting": 220,
+   "bytes": 78001,
+   "kbps": 208.0,
+   "psnr_y": 41.631,
+   "psnr_yuv": 41.719,
+   "ssim": 0.975419,
+   "encode_s": 1.87
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_medium",
+   "setting": 320,
+   "bytes": 109526,
+   "kbps": 292.07,
+   "psnr_y": 42.411,
+   "psnr_yuv": 42.508,
+   "ssim": 0.978795,
+   "encode_s": 2.02
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_medium",
+   "setting": 450,
+   "bytes": 154705,
+   "kbps": 412.55,
+   "psnr_y": 43.179,
+   "psnr_yuv": 43.303,
+   "ssim": 0.981739,
+   "encode_s": 2.12
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_medium",
+   "setting": 650,
+   "bytes": 225694,
+   "kbps": 601.85,
+   "psnr_y": 43.897,
+   "psnr_yuv": 44.056,
+   "ssim": 0.984128,
+   "encode_s": 2.29
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_best",
+   "setting": 25,
+   "bytes": 11615,
+   "kbps": 30.97,
+   "psnr_y": 25.907,
+   "psnr_yuv": 27.233,
+   "ssim": 0.68017,
+   "encode_s": 20.0
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_best",
+   "setting": 40,
+   "bytes": 8578,
+   "kbps": 22.87,
+   "psnr_y": 28.94,
+   "psnr_yuv": 29.982,
+   "ssim": 0.7857,
+   "encode_s": 19.53
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_best",
+   "setting": 56,
+   "bytes": 15487,
+   "kbps": 41.3,
+   "psnr_y": 33.411,
+   "psnr_yuv": 33.96,
+   "ssim": 0.89007,
+   "encode_s": 22.35
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_best",
+   "setting": 80,
+   "bytes": 35791,
+   "kbps": 95.44,
+   "psnr_y": 38.944,
+   "psnr_yuv": 39.046,
+   "ssim": 0.957115,
+   "encode_s": 20.17
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_best",
+   "setting": 110,
+   "bytes": 47380,
+   "kbps": 126.35,
+   "psnr_y": 40.424,
+   "psnr_yuv": 40.465,
+   "ssim": 0.967128,
+   "encode_s": 22.16
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_best",
+   "setting": 160,
+   "bytes": 67024,
+   "kbps": 178.73,
+   "psnr_y": 41.996,
+   "psnr_yuv": 42.038,
+   "ssim": 0.975808,
+   "encode_s": 11.0
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_best",
+   "setting": 220,
+   "bytes": 81234,
+   "kbps": 216.62,
+   "psnr_y": 42.67,
+   "psnr_yuv": 42.704,
+   "ssim": 0.978656,
+   "encode_s": 12.35
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_best",
+   "setting": 320,
+   "bytes": 110911,
+   "kbps": 295.76,
+   "psnr_y": 43.503,
+   "psnr_yuv": 43.569,
+   "ssim": 0.981854,
+   "encode_s": 14.79
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_best",
+   "setting": 450,
+   "bytes": 154017,
+   "kbps": 410.71,
+   "psnr_y": 44.219,
+   "psnr_yuv": 44.321,
+   "ssim": 0.984299,
+   "encode_s": 17.58
+  },
+  {
+   "clip": "HoneyBee",
+   "codec": "x265_best",
+   "setting": 650,
+   "bytes": 224943,
+   "kbps": 599.85,
+   "psnr_y": 44.847,
+   "psnr_yuv": 44.998,
+   "ssim": 0.986245,
+   "encode_s": 21.58
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_crf",
+   "setting": 18,
+   "bytes": 1581537,
+   "kbps": 4217.43,
+   "psnr_y": 42.543,
+   "psnr_yuv": 43.009,
+   "ssim": 0.976603,
+   "encode_s": 1.03
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_crf",
+   "setting": 23,
+   "bytes": 844374,
+   "kbps": 2251.66,
+   "psnr_y": 39.751,
+   "psnr_yuv": 40.378,
+   "ssim": 0.963792,
+   "encode_s": 0.91
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_crf",
+   "setting": 28,
+   "bytes": 482758,
+   "kbps": 1287.35,
+   "psnr_y": 36.864,
+   "psnr_yuv": 37.767,
+   "ssim": 0.943738,
+   "encode_s": 0.85
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_crf",
+   "setting": 33,
+   "bytes": 289032,
+   "kbps": 770.75,
+   "psnr_y": 34.046,
+   "psnr_yuv": 35.282,
+   "ssim": 0.915107,
+   "encode_s": 0.77
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_crf",
+   "setting": 38,
+   "bytes": 181706,
+   "kbps": 484.55,
+   "psnr_y": 31.232,
+   "psnr_yuv": 32.863,
+   "ssim": 0.877237,
+   "encode_s": 0.72
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_crf",
+   "setting": 43,
+   "bytes": 122272,
+   "kbps": 326.06,
+   "psnr_y": 28.382,
+   "psnr_yuv": 30.433,
+   "ssim": 0.831252,
+   "encode_s": 0.71
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_crf",
+   "setting": 46,
+   "bytes": 99793,
+   "kbps": 266.11,
+   "psnr_y": 26.775,
+   "psnr_yuv": 28.981,
+   "ssim": 0.80143,
+   "encode_s": 0.68
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_crf",
+   "setting": 49,
+   "bytes": 80054,
+   "kbps": 213.48,
+   "psnr_y": 25.136,
+   "psnr_yuv": 27.433,
+   "ssim": 0.770022,
+   "encode_s": 0.68
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_crf",
+   "setting": 51,
+   "bytes": 69889,
+   "kbps": 186.37,
+   "psnr_y": 24.217,
+   "psnr_yuv": 26.528,
+   "ssim": 0.75465,
+   "encode_s": 0.71
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_medium",
+   "setting": 25,
+   "bytes": 24985,
+   "kbps": 66.63,
+   "psnr_y": 16.862,
+   "psnr_yuv": 19.677,
+   "ssim": 0.683539,
+   "encode_s": 1.0
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_medium",
+   "setting": 40,
+   "bytes": 42190,
+   "kbps": 112.51,
+   "psnr_y": 17.458,
+   "psnr_yuv": 20.204,
+   "ssim": 0.705798,
+   "encode_s": 0.99
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_medium",
+   "setting": 56,
+   "bytes": 38910,
+   "kbps": 103.76,
+   "psnr_y": 17.457,
+   "psnr_yuv": 20.221,
+   "ssim": 0.700825,
+   "encode_s": 1.03
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_medium",
+   "setting": 80,
+   "bytes": 34082,
+   "kbps": 90.89,
+   "psnr_y": 19.867,
+   "psnr_yuv": 21.734,
+   "ssim": 0.695042,
+   "encode_s": 1.14
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_medium",
+   "setting": 110,
+   "bytes": 49724,
+   "kbps": 132.6,
+   "psnr_y": 21.122,
+   "psnr_yuv": 23.522,
+   "ssim": 0.71052,
+   "encode_s": 1.01
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_medium",
+   "setting": 160,
+   "bytes": 51781,
+   "kbps": 138.08,
+   "psnr_y": 21.494,
+   "psnr_yuv": 23.89,
+   "ssim": 0.718927,
+   "encode_s": 1.02
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_medium",
+   "setting": 220,
+   "bytes": 80551,
+   "kbps": 214.8,
+   "psnr_y": 24.687,
+   "psnr_yuv": 27.008,
+   "ssim": 0.762288,
+   "encode_s": 1.1
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_medium",
+   "setting": 320,
+   "bytes": 127520,
+   "kbps": 340.05,
+   "psnr_y": 28.275,
+   "psnr_yuv": 30.326,
+   "ssim": 0.828909,
+   "encode_s": 1.12
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_medium",
+   "setting": 450,
+   "bytes": 176774,
+   "kbps": 471.4,
+   "psnr_y": 30.833,
+   "psnr_yuv": 32.521,
+   "ssim": 0.870373,
+   "encode_s": 1.12
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_medium",
+   "setting": 650,
+   "bytes": 251026,
+   "kbps": 669.4,
+   "psnr_y": 33.003,
+   "psnr_yuv": 34.377,
+   "ssim": 0.901046,
+   "encode_s": 1.15
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_best",
+   "setting": 25,
+   "bytes": 33726,
+   "kbps": 89.94,
+   "psnr_y": 17.243,
+   "psnr_yuv": 20.025,
+   "ssim": 0.694068,
+   "encode_s": 2.19
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_best",
+   "setting": 40,
+   "bytes": 43963,
+   "kbps": 117.23,
+   "psnr_y": 20.286,
+   "psnr_yuv": 22.285,
+   "ssim": 0.70991,
+   "encode_s": 2.45
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_best",
+   "setting": 56,
+   "bytes": 43488,
+   "kbps": 115.97,
+   "psnr_y": 17.847,
+   "psnr_yuv": 20.584,
+   "ssim": 0.711949,
+   "encode_s": 2.31
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_best",
+   "setting": 80,
+   "bytes": 40115,
+   "kbps": 106.97,
+   "psnr_y": 20.243,
+   "psnr_yuv": 21.826,
+   "ssim": 0.712687,
+   "encode_s": 2.37
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_best",
+   "setting": 110,
+   "bytes": 49898,
+   "kbps": 133.06,
+   "psnr_y": 21.47,
+   "psnr_yuv": 23.761,
+   "ssim": 0.72495,
+   "encode_s": 2.7
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_best",
+   "setting": 160,
+   "bytes": 49786,
+   "kbps": 132.76,
+   "psnr_y": 21.261,
+   "psnr_yuv": 23.683,
+   "ssim": 0.725824,
+   "encode_s": 2.77
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_best",
+   "setting": 220,
+   "bytes": 79594,
+   "kbps": 212.25,
+   "psnr_y": 25.549,
+   "psnr_yuv": 27.584,
+   "ssim": 0.779032,
+   "encode_s": 3.14
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_best",
+   "setting": 320,
+   "bytes": 114299,
+   "kbps": 304.8,
+   "psnr_y": 29.387,
+   "psnr_yuv": 31.092,
+   "ssim": 0.8457,
+   "encode_s": 3.39
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_best",
+   "setting": 450,
+   "bytes": 159061,
+   "kbps": 424.16,
+   "psnr_y": 32.041,
+   "psnr_yuv": 33.408,
+   "ssim": 0.881901,
+   "encode_s": 4.01
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x264_best",
+   "setting": 650,
+   "bytes": 226229,
+   "kbps": 603.28,
+   "psnr_y": 34.18,
+   "psnr_yuv": 35.259,
+   "ssim": 0.906704,
+   "encode_s": 4.26
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_medium",
+   "setting": 25,
+   "bytes": 33241,
+   "kbps": 88.64,
+   "psnr_y": 19.057,
+   "psnr_yuv": 22.023,
+   "ssim": 0.661392,
+   "encode_s": 2.0
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_medium",
+   "setting": 40,
+   "bytes": 33149,
+   "kbps": 88.4,
+   "psnr_y": 20.853,
+   "psnr_yuv": 23.435,
+   "ssim": 0.703726,
+   "encode_s": 2.12
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_medium",
+   "setting": 56,
+   "bytes": 36867,
+   "kbps": 98.31,
+   "psnr_y": 22.577,
+   "psnr_yuv": 24.838,
+   "ssim": 0.735838,
+   "encode_s": 2.27
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_medium",
+   "setting": 80,
+   "bytes": 39995,
+   "kbps": 106.65,
+   "psnr_y": 24.746,
+   "psnr_yuv": 26.54,
+   "ssim": 0.754707,
+   "encode_s": 2.44
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_medium",
+   "setting": 110,
+   "bytes": 41519,
+   "kbps": 110.72,
+   "psnr_y": 25.85,
+   "psnr_yuv": 27.428,
+   "ssim": 0.765719,
+   "encode_s": 2.59
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_medium",
+   "setting": 160,
+   "bytes": 59523,
+   "kbps": 158.73,
+   "psnr_y": 28.743,
+   "psnr_yuv": 30.059,
+   "ssim": 0.82297,
+   "encode_s": 2.99
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_medium",
+   "setting": 220,
+   "bytes": 80409,
+   "kbps": 214.42,
+   "psnr_y": 29.993,
+   "psnr_yuv": 31.266,
+   "ssim": 0.845498,
+   "encode_s": 3.37
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_medium",
+   "setting": 320,
+   "bytes": 116034,
+   "kbps": 309.42,
+   "psnr_y": 31.665,
+   "psnr_yuv": 32.844,
+   "ssim": 0.87419,
+   "encode_s": 3.72
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_medium",
+   "setting": 450,
+   "bytes": 160739,
+   "kbps": 428.64,
+   "psnr_y": 33.218,
+   "psnr_yuv": 34.247,
+   "ssim": 0.896245,
+   "encode_s": 4.08
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_medium",
+   "setting": 650,
+   "bytes": 234404,
+   "kbps": 625.08,
+   "psnr_y": 35.005,
+   "psnr_yuv": 35.876,
+   "ssim": 0.9188,
+   "encode_s": 4.69
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_best",
+   "setting": 25,
+   "bytes": 47524,
+   "kbps": 126.73,
+   "psnr_y": 28.009,
+   "psnr_yuv": 29.278,
+   "ssim": 0.80903,
+   "encode_s": 37.37
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_best",
+   "setting": 40,
+   "bytes": 47524,
+   "kbps": 126.73,
+   "psnr_y": 28.009,
+   "psnr_yuv": 29.278,
+   "ssim": 0.80903,
+   "encode_s": 41.6
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_best",
+   "setting": 56,
+   "bytes": 47524,
+   "kbps": 126.73,
+   "psnr_y": 28.009,
+   "psnr_yuv": 29.278,
+   "ssim": 0.80903,
+   "encode_s": 25.81
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_best",
+   "setting": 80,
+   "bytes": 47524,
+   "kbps": 126.73,
+   "psnr_y": 28.009,
+   "psnr_yuv": 29.278,
+   "ssim": 0.80903,
+   "encode_s": 19.82
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_best",
+   "setting": 110,
+   "bytes": 46261,
+   "kbps": 123.36,
+   "psnr_y": 27.96,
+   "psnr_yuv": 29.223,
+   "ssim": 0.807652,
+   "encode_s": 22.14
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_best",
+   "setting": 160,
+   "bytes": 60446,
+   "kbps": 161.19,
+   "psnr_y": 30.36,
+   "psnr_yuv": 31.516,
+   "ssim": 0.849831,
+   "encode_s": 29.26
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_best",
+   "setting": 220,
+   "bytes": 80686,
+   "kbps": 215.16,
+   "psnr_y": 31.748,
+   "psnr_yuv": 32.869,
+   "ssim": 0.872007,
+   "encode_s": 37.86
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_best",
+   "setting": 320,
+   "bytes": 115824,
+   "kbps": 308.86,
+   "psnr_y": 33.407,
+   "psnr_yuv": 34.421,
+   "ssim": 0.894847,
+   "encode_s": 52.93
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_best",
+   "setting": 450,
+   "bytes": 162107,
+   "kbps": 432.29,
+   "psnr_y": 35.064,
+   "psnr_yuv": 35.926,
+   "ssim": 0.914914,
+   "encode_s": 79.04
+  },
+  {
+   "clip": "Jockey",
+   "codec": "x265_best",
+   "setting": 650,
+   "bytes": 235041,
+   "kbps": 626.78,
+   "psnr_y": 36.821,
+   "psnr_yuv": 37.526,
+   "ssim": 0.933763,
+   "encode_s": 63.54
+  }
+ ],
+ "runs": [
+  {
+   "clip": "HoneyBee",
+   "size": 25000,
+   "params": 25875,
+   "width": 4,
+   "mlp_hidden": 12,
+   "epochs": 600,
+   "seed": 0,
+   "train_s": 543.0,
+   "mse_rgb": 0.002586091974646681,
+   "unrounded": {
+    "psnr_y": 28.927,
+    "psnr_yuv": 30.356,
+    "ssim": 0.811772
+   },
+   "group": "main",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 20928,
+     "kbps": 55.81,
+     "psnr_y": 28.526,
+     "psnr_yuv": 30.031,
+     "ssim": 0.807699,
+     "kbps_m2_format": 55.77
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 17729,
+     "kbps": 47.28,
+     "psnr_y": 27.89,
+     "psnr_yuv": 29.484,
+     "ssim": 0.794583
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 14558,
+     "kbps": 38.82,
+     "psnr_y": 25.605,
+     "psnr_yuv": 27.485,
+     "ssim": 0.757958,
+     "kbps_m2_format": 45.45
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 11420,
+     "kbps": 30.45,
+     "psnr_y": 21.868,
+     "psnr_yuv": 24.19,
+     "ssim": 0.659416
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 8334,
+     "kbps": 22.22,
+     "psnr_y": 17.208,
+     "psnr_yuv": 19.929,
+     "ssim": 0.420343
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 22634,
+     "kbps": 60.36,
+     "psnr_y": 28.78,
+     "psnr_yuv": 30.237,
+     "ssim": 0.810053
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 19473,
+     "kbps": 51.93,
+     "psnr_y": 28.428,
+     "psnr_yuv": 29.95,
+     "ssim": 0.804226
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 16318,
+     "kbps": 43.51,
+     "psnr_y": 26.873,
+     "psnr_yuv": 28.668,
+     "ssim": 0.778315
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 13204,
+     "kbps": 35.21,
+     "psnr_y": 24.357,
+     "psnr_yuv": 26.5,
+     "ssim": 0.730765
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 10112,
+     "kbps": 26.97,
+     "psnr_y": 20.633,
+     "psnr_yuv": 23.24,
+     "ssim": 0.613189
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 23844,
+     "kbps": 63.58,
+     "psnr_y": 28.843,
+     "psnr_yuv": 30.285,
+     "ssim": 0.810104
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 20559,
+     "kbps": 54.82,
+     "psnr_y": 28.577,
+     "psnr_yuv": 30.072,
+     "ssim": 0.806464
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 16959,
+     "kbps": 45.22,
+     "psnr_y": 27.752,
+     "psnr_yuv": 29.405,
+     "ssim": 0.798423
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 14086,
+     "kbps": 37.56,
+     "psnr_y": 26.08,
+     "psnr_yuv": 27.998,
+     "ssim": 0.769262
+    }
+   ],
+   "finetune": [
+    {
+     "kind": "sensitivity",
+     "finetune_s": 143.3,
+     "bytes": 17026,
+     "kbps": 45.4,
+     "psnr_y": 28.414,
+     "psnr_yuv": 29.936,
+     "ssim": 0.804176
+    }
+   ]
+  },
+  {
+   "clip": "HoneyBee",
+   "size": 50000,
+   "params": 49179,
+   "width": 6,
+   "mlp_hidden": 14,
+   "epochs": 600,
+   "seed": 0,
+   "train_s": 611.1,
+   "mse_rgb": 0.001464485203743809,
+   "unrounded": {
+    "psnr_y": 31.333,
+    "psnr_yuv": 32.606,
+    "ssim": 0.872894
+   },
+   "group": "main",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 39911,
+     "kbps": 106.43,
+     "psnr_y": 31.071,
+     "psnr_yuv": 32.384,
+     "ssim": 0.870039,
+     "kbps_m2_format": 106.3
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 33823,
+     "kbps": 90.19,
+     "psnr_y": 30.143,
+     "psnr_yuv": 31.608,
+     "ssim": 0.860297
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 27717,
+     "kbps": 73.91,
+     "psnr_y": 27.687,
+     "psnr_yuv": 29.532,
+     "ssim": 0.828673,
+     "kbps_m2_format": 85.4
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 21643,
+     "kbps": 57.71,
+     "psnr_y": 24.205,
+     "psnr_yuv": 26.38,
+     "ssim": 0.73746
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 15776,
+     "kbps": 42.07,
+     "psnr_y": 18.913,
+     "psnr_yuv": 21.632,
+     "ssim": 0.53678
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 43176,
+     "kbps": 115.14,
+     "psnr_y": 31.13,
+     "psnr_yuv": 32.44,
+     "ssim": 0.871317
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 37147,
+     "kbps": 99.06,
+     "psnr_y": 30.737,
+     "psnr_yuv": 32.102,
+     "ssim": 0.865824
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 31087,
+     "kbps": 82.9,
+     "psnr_y": 29.196,
+     "psnr_yuv": 30.772,
+     "ssim": 0.847659
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 25033,
+     "kbps": 66.75,
+     "psnr_y": 26.066,
+     "psnr_yuv": 27.997,
+     "ssim": 0.789943
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 19048,
+     "kbps": 50.79,
+     "psnr_y": 21.729,
+     "psnr_yuv": 24.024,
+     "ssim": 0.643533
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 47252,
+     "kbps": 126.01,
+     "psnr_y": 31.258,
+     "psnr_yuv": 32.539,
+     "ssim": 0.871793
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 40115,
+     "kbps": 106.97,
+     "psnr_y": 30.929,
+     "psnr_yuv": 32.267,
+     "ssim": 0.869047
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 33166,
+     "kbps": 88.44,
+     "psnr_y": 30.212,
+     "psnr_yuv": 31.657,
+     "ssim": 0.861359
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 28278,
+     "kbps": 75.41,
+     "psnr_y": 28.569,
+     "psnr_yuv": 30.228,
+     "ssim": 0.836502
+    }
+   ],
+   "finetune": [
+    {
+     "kind": "sensitivity",
+     "finetune_s": 148.9,
+     "bytes": 33453,
+     "kbps": 89.21,
+     "psnr_y": 30.892,
+     "psnr_yuv": 32.233,
+     "ssim": 0.866778
+    }
+   ]
+  },
+  {
+   "clip": "HoneyBee",
+   "size": 100000,
+   "params": 100173,
+   "width": 9,
+   "mlp_hidden": 18,
+   "epochs": 600,
+   "seed": 0,
+   "train_s": 930.2,
+   "mse_rgb": 0.0007229312775760061,
+   "unrounded": {
+    "psnr_y": 34.334,
+    "psnr_yuv": 35.538,
+    "ssim": 0.92771
+   },
+   "group": "main",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 78516,
+     "kbps": 209.38,
+     "psnr_y": 33.985,
+     "psnr_yuv": 35.234,
+     "ssim": 0.925233,
+     "kbps_m2_format": 209.55
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 66090,
+     "kbps": 176.24,
+     "psnr_y": 33.331,
+     "psnr_yuv": 34.628,
+     "ssim": 0.919679
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 53658,
+     "kbps": 143.09,
+     "psnr_y": 30.947,
+     "psnr_yuv": 32.498,
+     "ssim": 0.895929,
+     "kbps_m2_format": 164.61
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 41727,
+     "kbps": 111.27,
+     "psnr_y": 26.828,
+     "psnr_yuv": 28.709,
+     "ssim": 0.825318
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 29260,
+     "kbps": 78.03,
+     "psnr_y": 21.353,
+     "psnr_yuv": 23.595,
+     "ssim": 0.639181
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 84969,
+     "kbps": 226.58,
+     "psnr_y": 34.174,
+     "psnr_yuv": 35.394,
+     "ssim": 0.92648
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 72617,
+     "kbps": 193.65,
+     "psnr_y": 33.754,
+     "psnr_yuv": 35.002,
+     "ssim": 0.923024
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 60257,
+     "kbps": 160.69,
+     "psnr_y": 31.87,
+     "psnr_yuv": 33.357,
+     "ssim": 0.908692
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 48347,
+     "kbps": 128.93,
+     "psnr_y": 28.215,
+     "psnr_yuv": 30.062,
+     "ssim": 0.857308
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 35829,
+     "kbps": 95.54,
+     "psnr_y": 23.145,
+     "psnr_yuv": 25.285,
+     "ssim": 0.722145
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 93746,
+     "kbps": 249.99,
+     "psnr_y": 34.22,
+     "psnr_yuv": 35.438,
+     "ssim": 0.926926
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 81018,
+     "kbps": 216.05,
+     "psnr_y": 34.04,
+     "psnr_yuv": 35.267,
+     "ssim": 0.925343
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 66467,
+     "kbps": 177.25,
+     "psnr_y": 33.35,
+     "psnr_yuv": 34.654,
+     "ssim": 0.919944
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 56448,
+     "kbps": 150.53,
+     "psnr_y": 31.284,
+     "psnr_yuv": 32.903,
+     "ssim": 0.905247
+    }
+   ],
+   "finetune": [
+    {
+     "kind": "sensitivity",
+     "finetune_s": 206.9,
+     "bytes": 67167,
+     "kbps": 179.11,
+     "psnr_y": 33.804,
+     "psnr_yuv": 35.056,
+     "ssim": 0.923262
+    },
+    {
+     "kind": "tensor6",
+     "finetune_s": 209.0,
+     "bytes": 54912,
+     "kbps": 146.43,
+     "psnr_y": 32.862,
+     "psnr_yuv": 34.188,
+     "ssim": 0.913752
+    },
+    {
+     "kind": "control",
+     "finetune_s": 139.1,
+     "psnr_y": 34.389,
+     "psnr_yuv": 35.593,
+     "ssim": 0.928433
+    }
+   ]
+  },
+  {
+   "clip": "HoneyBee",
+   "size": 200000,
+   "params": 206001,
+   "width": 13,
+   "mlp_hidden": 26,
+   "epochs": 600,
+   "seed": 0,
+   "train_s": 1079.5,
+   "mse_rgb": 0.00041870968481008377,
+   "unrounded": {
+    "psnr_y": 36.615,
+    "psnr_yuv": 37.809,
+    "ssim": 0.955248
+   },
+   "group": "main",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 164481,
+     "kbps": 438.62,
+     "psnr_y": 36.381,
+     "psnr_yuv": 37.583,
+     "ssim": 0.953726,
+     "kbps_m2_format": 438.87
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 138900,
+     "kbps": 370.4,
+     "psnr_y": 35.499,
+     "psnr_yuv": 36.811,
+     "ssim": 0.949596
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 113221,
+     "kbps": 301.92,
+     "psnr_y": 33.6,
+     "psnr_yuv": 35.161,
+     "ssim": 0.931305,
+     "kbps_m2_format": 355.04
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 88034,
+     "kbps": 234.76,
+     "psnr_y": 28.685,
+     "psnr_yuv": 30.438,
+     "ssim": 0.862422
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 64336,
+     "kbps": 171.56,
+     "psnr_y": 23.787,
+     "psnr_yuv": 25.361,
+     "ssim": 0.691284
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 177794,
+     "kbps": 474.12,
+     "psnr_y": 36.563,
+     "psnr_yuv": 37.756,
+     "ssim": 0.954596
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 152355,
+     "kbps": 406.28,
+     "psnr_y": 36.066,
+     "psnr_yuv": 37.346,
+     "ssim": 0.951525
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 126793,
+     "kbps": 338.11,
+     "psnr_y": 34.277,
+     "psnr_yuv": 35.813,
+     "ssim": 0.943531
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 101595,
+     "kbps": 270.92,
+     "psnr_y": 31.435,
+     "psnr_yuv": 32.681,
+     "ssim": 0.900035
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 77492,
+     "kbps": 206.65,
+     "psnr_y": 26.954,
+     "psnr_yuv": 28.872,
+     "ssim": 0.813128
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 200019,
+     "kbps": 533.38,
+     "psnr_y": 36.497,
+     "psnr_yuv": 37.709,
+     "ssim": 0.954676
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 163029,
+     "kbps": 434.74,
+     "psnr_y": 36.294,
+     "psnr_yuv": 37.527,
+     "ssim": 0.953424
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 133936,
+     "kbps": 357.16,
+     "psnr_y": 35.502,
+     "psnr_yuv": 36.849,
+     "ssim": 0.949394
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 111662,
+     "kbps": 297.77,
+     "psnr_y": 33.671,
+     "psnr_yuv": 35.271,
+     "ssim": 0.936767
+    }
+   ],
+   "finetune": [
+    {
+     "kind": "sensitivity",
+     "finetune_s": 231.0,
+     "bytes": 135707,
+     "kbps": 361.89,
+     "psnr_y": 36.381,
+     "psnr_yuv": 37.576,
+     "ssim": 0.952944
+    }
+   ]
+  },
+  {
+   "clip": "HoneyBee",
+   "size": 100000,
+   "params": 100173,
+   "width": 9,
+   "mlp_hidden": 18,
+   "epochs": 1200,
+   "seed": 0,
+   "train_s": 1802.8,
+   "mse_rgb": 0.0006675166323677534,
+   "unrounded": {
+    "psnr_y": 34.673,
+    "psnr_yuv": 35.865,
+    "ssim": 0.932033
+   },
+   "group": "longer",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 77362,
+     "kbps": 206.3,
+     "psnr_y": 33.864,
+     "psnr_yuv": 35.192,
+     "ssim": 0.928661,
+     "kbps_m2_format": 206.06
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 64961,
+     "kbps": 173.23,
+     "psnr_y": 32.874,
+     "psnr_yuv": 34.213,
+     "ssim": 0.917945
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 52646,
+     "kbps": 140.39,
+     "psnr_y": 29.891,
+     "psnr_yuv": 31.556,
+     "ssim": 0.883986,
+     "kbps_m2_format": 161.09
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 40776,
+     "kbps": 108.74,
+     "psnr_y": 24.582,
+     "psnr_yuv": 26.445,
+     "ssim": 0.760068
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 29821,
+     "kbps": 79.52,
+     "psnr_y": 18.951,
+     "psnr_yuv": 21.571,
+     "ssim": 0.547564
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 83922,
+     "kbps": 223.79,
+     "psnr_y": 34.37,
+     "psnr_yuv": 35.601,
+     "ssim": 0.930086
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 71599,
+     "kbps": 190.93,
+     "psnr_y": 33.433,
+     "psnr_yuv": 34.797,
+     "ssim": 0.924828
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 59352,
+     "kbps": 158.27,
+     "psnr_y": 31.306,
+     "psnr_yuv": 32.834,
+     "ssim": 0.901874
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 47502,
+     "kbps": 126.67,
+     "psnr_y": 27.533,
+     "psnr_yuv": 29.448,
+     "ssim": 0.834031
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 36462,
+     "kbps": 97.23,
+     "psnr_y": 22.348,
+     "psnr_yuv": 24.632,
+     "ssim": 0.687455
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 97797,
+     "kbps": 260.79,
+     "psnr_y": 34.571,
+     "psnr_yuv": 35.775,
+     "ssim": 0.931312
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 87362,
+     "kbps": 232.97,
+     "psnr_y": 34.339,
+     "psnr_yuv": 35.568,
+     "ssim": 0.92971
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 69865,
+     "kbps": 186.31,
+     "psnr_y": 33.687,
+     "psnr_yuv": 34.978,
+     "ssim": 0.924838
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 59053,
+     "kbps": 157.47,
+     "psnr_y": 32.06,
+     "psnr_yuv": 33.522,
+     "ssim": 0.909672
+    }
+   ],
+   "finetune": []
+  },
+  {
+   "clip": "HoneyBee",
+   "size": 200000,
+   "params": 206001,
+   "width": 13,
+   "mlp_hidden": 26,
+   "epochs": 1200,
+   "seed": 0,
+   "train_s": 2069.0,
+   "mse_rgb": 0.0003722101873588852,
+   "unrounded": {
+    "psnr_y": 37.068,
+    "psnr_yuv": 38.267,
+    "ssim": 0.959301
+   },
+   "group": "longer",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 158451,
+     "kbps": 422.54,
+     "psnr_y": 36.337,
+     "psnr_yuv": 37.64,
+     "ssim": 0.957057,
+     "kbps_m2_format": 422.86
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 133043,
+     "kbps": 354.78,
+     "psnr_y": 35.083,
+     "psnr_yuv": 36.517,
+     "ssim": 0.948798
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 108324,
+     "kbps": 288.86,
+     "psnr_y": 31.984,
+     "psnr_yuv": 33.531,
+     "ssim": 0.915947,
+     "kbps_m2_format": 329.86
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 82642,
+     "kbps": 220.38,
+     "psnr_y": 25.586,
+     "psnr_yuv": 28.061,
+     "ssim": 0.827111
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 59206,
+     "kbps": 157.88,
+     "psnr_y": 22.129,
+     "psnr_yuv": 23.68,
+     "ssim": 0.609504
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 171081,
+     "kbps": 456.22,
+     "psnr_y": 36.886,
+     "psnr_yuv": 38.071,
+     "ssim": 0.958074
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 145771,
+     "kbps": 388.72,
+     "psnr_y": 36.286,
+     "psnr_yuv": 37.528,
+     "ssim": 0.954545
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 121143,
+     "kbps": 323.05,
+     "psnr_y": 34.005,
+     "psnr_yuv": 35.125,
+     "ssim": 0.937497
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 95473,
+     "kbps": 254.59,
+     "psnr_y": 29.118,
+     "psnr_yuv": 30.719,
+     "ssim": 0.881862
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 71966,
+     "kbps": 191.91,
+     "psnr_y": 23.778,
+     "psnr_yuv": 25.022,
+     "ssim": 0.665211
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 197565,
+     "kbps": 526.84,
+     "psnr_y": 36.889,
+     "psnr_yuv": 38.121,
+     "ssim": 0.958796
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 172579,
+     "kbps": 460.21,
+     "psnr_y": 36.651,
+     "psnr_yuv": 37.906,
+     "ssim": 0.957456
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 141276,
+     "kbps": 376.74,
+     "psnr_y": 35.946,
+     "psnr_yuv": 37.304,
+     "ssim": 0.954254
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 118865,
+     "kbps": 316.97,
+     "psnr_y": 34.414,
+     "psnr_yuv": 35.937,
+     "ssim": 0.943617
+    }
+   ],
+   "finetune": []
+  },
+  {
+   "clip": "HoneyBee",
+   "size": 100000,
+   "params": 100173,
+   "width": 9,
+   "mlp_hidden": 18,
+   "epochs": 600,
+   "seed": 1,
+   "train_s": 894.6,
+   "mse_rgb": 0.0007218303773293479,
+   "unrounded": {
+    "psnr_y": 34.367,
+    "psnr_yuv": 35.558,
+    "ssim": 0.927532
+   },
+   "group": "seeds",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 80390,
+     "kbps": 214.37,
+     "psnr_y": 33.776,
+     "psnr_yuv": 35.05,
+     "ssim": 0.925319,
+     "kbps_m2_format": 214.4
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 67943,
+     "kbps": 181.18,
+     "psnr_y": 33.181,
+     "psnr_yuv": 34.485,
+     "ssim": 0.919614
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 55512,
+     "kbps": 148.03,
+     "psnr_y": 30.907,
+     "psnr_yuv": 32.505,
+     "ssim": 0.898883,
+     "kbps_m2_format": 170.61
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 43451,
+     "kbps": 115.87,
+     "psnr_y": 27.144,
+     "psnr_yuv": 28.844,
+     "ssim": 0.831689
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 31632,
+     "kbps": 84.35,
+     "psnr_y": 21.878,
+     "psnr_yuv": 23.326,
+     "ssim": 0.623973
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 87120,
+     "kbps": 232.32,
+     "psnr_y": 34.196,
+     "psnr_yuv": 35.41,
+     "ssim": 0.926601
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 74762,
+     "kbps": 199.37,
+     "psnr_y": 33.826,
+     "psnr_yuv": 35.061,
+     "ssim": 0.923549
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 62384,
+     "kbps": 166.36,
+     "psnr_y": 32.306,
+     "psnr_yuv": 33.6,
+     "ssim": 0.911723
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 50219,
+     "kbps": 133.92,
+     "psnr_y": 29.147,
+     "psnr_yuv": 30.445,
+     "ssim": 0.86872
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 38335,
+     "kbps": 102.23,
+     "psnr_y": 24.02,
+     "psnr_yuv": 26.241,
+     "ssim": 0.749598
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 96329,
+     "kbps": 256.88,
+     "psnr_y": 34.283,
+     "psnr_yuv": 35.485,
+     "ssim": 0.926841
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 80824,
+     "kbps": 215.53,
+     "psnr_y": 33.965,
+     "psnr_yuv": 35.217,
+     "ssim": 0.925243
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 67142,
+     "kbps": 179.05,
+     "psnr_y": 33.32,
+     "psnr_yuv": 34.662,
+     "ssim": 0.920407
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 56706,
+     "kbps": 151.22,
+     "psnr_y": 31.643,
+     "psnr_yuv": 33.176,
+     "ssim": 0.90481
+    }
+   ],
+   "finetune": []
+  },
+  {
+   "clip": "HoneyBee",
+   "size": 100000,
+   "params": 100173,
+   "width": 9,
+   "mlp_hidden": 18,
+   "epochs": 600,
+   "seed": 2,
+   "train_s": 889.7,
+   "mse_rgb": 0.0007452497226444798,
+   "unrounded": {
+    "psnr_y": 34.272,
+    "psnr_yuv": 35.43,
+    "ssim": 0.925736
+   },
+   "group": "seeds",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 83197,
+     "kbps": 221.86,
+     "psnr_y": 33.945,
+     "psnr_yuv": 35.144,
+     "ssim": 0.923005,
+     "kbps_m2_format": 221.95
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 70753,
+     "kbps": 188.67,
+     "psnr_y": 33.171,
+     "psnr_yuv": 34.499,
+     "ssim": 0.918776
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 58267,
+     "kbps": 155.38,
+     "psnr_y": 31.324,
+     "psnr_yuv": 32.805,
+     "ssim": 0.893407,
+     "kbps_m2_format": 177.23
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 45911,
+     "kbps": 122.43,
+     "psnr_y": 27.128,
+     "psnr_yuv": 28.608,
+     "ssim": 0.821433
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 34392,
+     "kbps": 91.71,
+     "psnr_y": 20.648,
+     "psnr_yuv": 23.103,
+     "ssim": 0.626487
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 89356,
+     "kbps": 238.28,
+     "psnr_y": 34.174,
+     "psnr_yuv": 35.341,
+     "ssim": 0.92492
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 76996,
+     "kbps": 205.32,
+     "psnr_y": 33.835,
+     "psnr_yuv": 35.047,
+     "ssim": 0.922795
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 64587,
+     "kbps": 172.23,
+     "psnr_y": 32.468,
+     "psnr_yuv": 33.873,
+     "ssim": 0.912153
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 52183,
+     "kbps": 139.15,
+     "psnr_y": 28.93,
+     "psnr_yuv": 30.788,
+     "ssim": 0.876414
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 40300,
+     "kbps": 107.47,
+     "psnr_y": 24.736,
+     "psnr_yuv": 26.106,
+     "ssim": 0.751033
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 94236,
+     "kbps": 251.3,
+     "psnr_y": 34.159,
+     "psnr_yuv": 35.333,
+     "ssim": 0.924996
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 82360,
+     "kbps": 219.63,
+     "psnr_y": 33.844,
+     "psnr_yuv": 35.066,
+     "ssim": 0.923425
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 68042,
+     "kbps": 181.45,
+     "psnr_y": 33.026,
+     "psnr_yuv": 34.379,
+     "ssim": 0.91834
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 56706,
+     "kbps": 151.22,
+     "psnr_y": 31.408,
+     "psnr_yuv": 32.935,
+     "ssim": 0.901705
+    }
+   ],
+   "finetune": []
+  },
+  {
+   "clip": "Jockey",
+   "size": 25000,
+   "params": 25875,
+   "width": 4,
+   "mlp_hidden": 12,
+   "epochs": 600,
+   "seed": 0,
+   "train_s": 566.3,
+   "mse_rgb": 0.00870621067782243,
+   "unrounded": {
+    "psnr_y": 22.845,
+    "psnr_yuv": 24.74,
+    "ssim": 0.737871
+   },
+   "group": "main",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 22112,
+     "kbps": 58.97,
+     "psnr_y": 22.803,
+     "psnr_yuv": 24.707,
+     "ssim": 0.737358,
+     "kbps_m2_format": 58.76
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 18899,
+     "kbps": 50.4,
+     "psnr_y": 22.712,
+     "psnr_yuv": 24.635,
+     "ssim": 0.735536
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 15682,
+     "kbps": 41.82,
+     "psnr_y": 22.369,
+     "psnr_yuv": 24.368,
+     "ssim": 0.730422,
+     "kbps_m2_format": 48.05
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 12462,
+     "kbps": 33.23,
+     "psnr_y": 21.149,
+     "psnr_yuv": 23.398,
+     "ssim": 0.712364
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 9493,
+     "kbps": 25.31,
+     "psnr_y": 18.463,
+     "psnr_yuv": 21.244,
+     "ssim": 0.645638
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 23760,
+     "kbps": 63.36,
+     "psnr_y": 22.809,
+     "psnr_yuv": 24.712,
+     "ssim": 0.737584
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 20582,
+     "kbps": 54.89,
+     "psnr_y": 22.718,
+     "psnr_yuv": 24.64,
+     "ssim": 0.736186
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 17397,
+     "kbps": 46.39,
+     "psnr_y": 22.429,
+     "psnr_yuv": 24.415,
+     "ssim": 0.733081
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 14192,
+     "kbps": 37.85,
+     "psnr_y": 21.344,
+     "psnr_yuv": 23.556,
+     "ssim": 0.719486
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 10993,
+     "kbps": 29.31,
+     "psnr_y": 18.8,
+     "psnr_yuv": 21.514,
+     "ssim": 0.675815
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 18801,
+     "kbps": 50.14,
+     "psnr_y": 22.721,
+     "psnr_yuv": 24.645,
+     "ssim": 0.735467
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 15669,
+     "kbps": 41.78,
+     "psnr_y": 22.416,
+     "psnr_yuv": 24.4,
+     "ssim": 0.730161
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 13338,
+     "kbps": 35.57,
+     "psnr_y": 21.595,
+     "psnr_yuv": 23.749,
+     "ssim": 0.717122
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 10384,
+     "kbps": 27.69,
+     "psnr_y": 19.556,
+     "psnr_yuv": 22.136,
+     "ssim": 0.676776
+    }
+   ],
+   "finetune": [
+    {
+     "kind": "sensitivity",
+     "finetune_s": 151.0,
+     "bytes": 13394,
+     "kbps": 35.72,
+     "psnr_y": 22.387,
+     "psnr_yuv": 24.372,
+     "ssim": 0.73354
+    }
+   ]
+  },
+  {
+   "clip": "Jockey",
+   "size": 50000,
+   "params": 49179,
+   "width": 6,
+   "mlp_hidden": 14,
+   "epochs": 600,
+   "seed": 0,
+   "train_s": 606.4,
+   "mse_rgb": 0.006294059417107039,
+   "unrounded": {
+    "psnr_y": 24.227,
+    "psnr_yuv": 26.129,
+    "ssim": 0.758382
+   },
+   "group": "main",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 41809,
+     "kbps": 111.49,
+     "psnr_y": 24.182,
+     "psnr_yuv": 26.094,
+     "ssim": 0.75775,
+     "kbps_m2_format": 111.1
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 35703,
+     "kbps": 95.21,
+     "psnr_y": 24.072,
+     "psnr_yuv": 26.006,
+     "ssim": 0.75638
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 29581,
+     "kbps": 78.88,
+     "psnr_y": 23.606,
+     "psnr_yuv": 25.624,
+     "ssim": 0.750003,
+     "kbps_m2_format": 90.4
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 23429,
+     "kbps": 62.48,
+     "psnr_y": 22.334,
+     "psnr_yuv": 24.58,
+     "ssim": 0.729621
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 17848,
+     "kbps": 47.59,
+     "psnr_y": 19.418,
+     "psnr_yuv": 22.07,
+     "ssim": 0.659529
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 45087,
+     "kbps": 120.23,
+     "psnr_y": 24.187,
+     "psnr_yuv": 26.098,
+     "ssim": 0.757918
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 39027,
+     "kbps": 104.07,
+     "psnr_y": 24.09,
+     "psnr_yuv": 26.02,
+     "ssim": 0.756845
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 32952,
+     "kbps": 87.87,
+     "psnr_y": 23.718,
+     "psnr_yuv": 25.721,
+     "ssim": 0.751881
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 26839,
+     "kbps": 71.57,
+     "psnr_y": 22.52,
+     "psnr_yuv": 24.76,
+     "ssim": 0.736861
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 20869,
+     "kbps": 55.65,
+     "psnr_y": 19.803,
+     "psnr_yuv": 22.518,
+     "ssim": 0.689308
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 35714,
+     "kbps": 95.24,
+     "psnr_y": 24.091,
+     "psnr_yuv": 26.02,
+     "ssim": 0.756123
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 30207,
+     "kbps": 80.55,
+     "psnr_y": 23.783,
+     "psnr_yuv": 25.766,
+     "ssim": 0.750119
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 24956,
+     "kbps": 66.55,
+     "psnr_y": 22.912,
+     "psnr_yuv": 25.076,
+     "ssim": 0.738819
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 19675,
+     "kbps": 52.47,
+     "psnr_y": 20.958,
+     "psnr_yuv": 23.445,
+     "ssim": 0.691966
+    }
+   ],
+   "finetune": [
+    {
+     "kind": "sensitivity",
+     "finetune_s": 152.5,
+     "bytes": 25388,
+     "kbps": 67.7,
+     "psnr_y": 23.675,
+     "psnr_yuv": 25.674,
+     "ssim": 0.752289
+    }
+   ]
+  },
+  {
+   "clip": "Jockey",
+   "size": 100000,
+   "params": 100173,
+   "width": 9,
+   "mlp_hidden": 18,
+   "epochs": 600,
+   "seed": 0,
+   "train_s": 925.5,
+   "mse_rgb": 0.003901880164630711,
+   "unrounded": {
+    "psnr_y": 26.456,
+    "psnr_yuv": 28.129,
+    "ssim": 0.78774
+   },
+   "group": "main",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 83681,
+     "kbps": 223.15,
+     "psnr_y": 26.388,
+     "psnr_yuv": 28.075,
+     "ssim": 0.787116,
+     "kbps_m2_format": 222.23
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 71244,
+     "kbps": 189.98,
+     "psnr_y": 26.185,
+     "psnr_yuv": 27.912,
+     "ssim": 0.784691
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 58747,
+     "kbps": 156.66,
+     "psnr_y": 25.523,
+     "psnr_yuv": 27.376,
+     "ssim": 0.776743,
+     "kbps_m2_format": 178.81
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 46305,
+     "kbps": 123.48,
+     "psnr_y": 23.6,
+     "psnr_yuv": 25.78,
+     "ssim": 0.748414
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 34699,
+     "kbps": 92.53,
+     "psnr_y": 19.784,
+     "psnr_yuv": 22.537,
+     "ssim": 0.662495
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 90684,
+     "kbps": 241.82,
+     "psnr_y": 26.404,
+     "psnr_yuv": 28.088,
+     "ssim": 0.787127
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 78324,
+     "kbps": 208.86,
+     "psnr_y": 26.224,
+     "psnr_yuv": 27.943,
+     "ssim": 0.785426
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 65903,
+     "kbps": 175.74,
+     "psnr_y": 25.656,
+     "psnr_yuv": 27.487,
+     "ssim": 0.779789
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 53408,
+     "kbps": 142.42,
+     "psnr_y": 24.003,
+     "psnr_yuv": 26.146,
+     "ssim": 0.761079
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 41088,
+     "kbps": 109.57,
+     "psnr_y": 20.58,
+     "psnr_yuv": 23.233,
+     "ssim": 0.704235
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 74809,
+     "kbps": 199.49,
+     "psnr_y": 26.282,
+     "psnr_yuv": 27.991,
+     "ssim": 0.785766
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 63877,
+     "kbps": 170.34,
+     "psnr_y": 25.927,
+     "psnr_yuv": 27.707,
+     "ssim": 0.781448
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 54515,
+     "kbps": 145.37,
+     "psnr_y": 25.103,
+     "psnr_yuv": 27.043,
+     "ssim": 0.771561
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 44891,
+     "kbps": 119.71,
+     "psnr_y": 23.035,
+     "psnr_yuv": 25.352,
+     "ssim": 0.740053
+    }
+   ],
+   "finetune": [
+    {
+     "kind": "sensitivity",
+     "finetune_s": 202.6,
+     "bytes": 55237,
+     "kbps": 147.3,
+     "psnr_y": 25.942,
+     "psnr_yuv": 27.699,
+     "ssim": 0.783101
+    },
+    {
+     "kind": "tensor6",
+     "finetune_s": 205.5,
+     "bytes": 59275,
+     "kbps": 158.07,
+     "psnr_y": 26.1,
+     "psnr_yuv": 27.83,
+     "ssim": 0.783667
+    },
+    {
+     "kind": "control",
+     "finetune_s": 139.2,
+     "psnr_y": 26.529,
+     "psnr_yuv": 28.195,
+     "ssim": 0.788966
+    }
+   ]
+  },
+  {
+   "clip": "Jockey",
+   "size": 200000,
+   "params": 206001,
+   "width": 13,
+   "mlp_hidden": 26,
+   "epochs": 600,
+   "seed": 0,
+   "train_s": 1049.8,
+   "mse_rgb": 0.002224612675814165,
+   "unrounded": {
+    "psnr_y": 28.966,
+    "psnr_yuv": 30.551,
+    "ssim": 0.82985
+   },
+   "group": "main",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 171758,
+     "kbps": 458.02,
+     "psnr_y": 28.884,
+     "psnr_yuv": 30.484,
+     "ssim": 0.829109,
+     "kbps_m2_format": 456.77
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 146149,
+     "kbps": 389.73,
+     "psnr_y": 28.724,
+     "psnr_yuv": 30.349,
+     "ssim": 0.826306
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 120590,
+     "kbps": 321.57,
+     "psnr_y": 27.895,
+     "psnr_yuv": 29.664,
+     "ssim": 0.817685,
+     "kbps_m2_format": 365.33
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 95076,
+     "kbps": 253.54,
+     "psnr_y": 25.792,
+     "psnr_yuv": 27.849,
+     "ssim": 0.784915
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 70473,
+     "kbps": 187.93,
+     "psnr_y": 21.925,
+     "psnr_yuv": 24.349,
+     "ssim": 0.681995
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 186147,
+     "kbps": 496.39,
+     "psnr_y": 28.91,
+     "psnr_yuv": 30.505,
+     "ssim": 0.829444
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 160675,
+     "kbps": 428.47,
+     "psnr_y": 28.795,
+     "psnr_yuv": 30.409,
+     "ssim": 0.828245
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 135051,
+     "kbps": 360.14,
+     "psnr_y": 28.23,
+     "psnr_yuv": 29.942,
+     "ssim": 0.822738
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 109340,
+     "kbps": 291.57,
+     "psnr_y": 26.587,
+     "psnr_yuv": 28.555,
+     "ssim": 0.805927
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 83514,
+     "kbps": 222.7,
+     "psnr_y": 23.068,
+     "psnr_yuv": 25.467,
+     "ssim": 0.749645
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 155314,
+     "kbps": 414.17,
+     "psnr_y": 28.815,
+     "psnr_yuv": 30.426,
+     "ssim": 0.828438
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 133815,
+     "kbps": 356.84,
+     "psnr_y": 28.453,
+     "psnr_yuv": 30.129,
+     "ssim": 0.824762
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 112570,
+     "kbps": 300.19,
+     "psnr_y": 27.639,
+     "psnr_yuv": 29.441,
+     "ssim": 0.815586
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 92581,
+     "kbps": 246.88,
+     "psnr_y": 25.557,
+     "psnr_yuv": 27.668,
+     "ssim": 0.789205
+    }
+   ],
+   "finetune": [
+    {
+     "kind": "sensitivity",
+     "finetune_s": 227.8,
+     "bytes": 115307,
+     "kbps": 307.49,
+     "psnr_y": 28.418,
+     "psnr_yuv": 30.082,
+     "ssim": 0.824959
+    }
+   ]
+  },
+  {
+   "clip": "Jockey",
+   "size": 100000,
+   "params": 100173,
+   "width": 9,
+   "mlp_hidden": 18,
+   "epochs": 1200,
+   "seed": 0,
+   "train_s": 1797.3,
+   "mse_rgb": 0.003480899494348301,
+   "unrounded": {
+    "psnr_y": 26.981,
+    "psnr_yuv": 28.62,
+    "ssim": 0.79578
+   },
+   "group": "longer",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 80153,
+     "kbps": 213.74,
+     "psnr_y": 26.834,
+     "psnr_yuv": 28.501,
+     "ssim": 0.793901,
+     "kbps_m2_format": 212.87
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 67713,
+     "kbps": 180.57,
+     "psnr_y": 26.357,
+     "psnr_yuv": 28.118,
+     "ssim": 0.788884
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 55228,
+     "kbps": 147.27,
+     "psnr_y": 25.038,
+     "psnr_yuv": 27.048,
+     "ssim": 0.773911,
+     "kbps_m2_format": 171.21
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 42906,
+     "kbps": 114.42,
+     "psnr_y": 21.936,
+     "psnr_yuv": 24.449,
+     "ssim": 0.722889
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 31845,
+     "kbps": 84.92,
+     "psnr_y": 17.669,
+     "psnr_yuv": 20.6,
+     "ssim": 0.577758
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 87968,
+     "kbps": 234.58,
+     "psnr_y": 26.844,
+     "psnr_yuv": 28.51,
+     "ssim": 0.79442
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 75614,
+     "kbps": 201.64,
+     "psnr_y": 26.453,
+     "psnr_yuv": 28.197,
+     "ssim": 0.790876
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 63214,
+     "kbps": 168.57,
+     "psnr_y": 25.252,
+     "psnr_yuv": 27.223,
+     "ssim": 0.778601
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 50774,
+     "kbps": 135.4,
+     "psnr_y": 22.505,
+     "psnr_yuv": 24.934,
+     "ssim": 0.741933
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 39068,
+     "kbps": 104.18,
+     "psnr_y": 18.437,
+     "psnr_yuv": 21.402,
+     "ssim": 0.659491
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 79620,
+     "kbps": 212.32,
+     "psnr_y": 26.803,
+     "psnr_yuv": 28.479,
+     "ssim": 0.793799
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 67774,
+     "kbps": 180.73,
+     "psnr_y": 26.494,
+     "psnr_yuv": 28.228,
+     "ssim": 0.789836
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 57605,
+     "kbps": 153.61,
+     "psnr_y": 25.697,
+     "psnr_yuv": 27.582,
+     "ssim": 0.777522
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 46249,
+     "kbps": 123.33,
+     "psnr_y": 23.527,
+     "psnr_yuv": 25.779,
+     "ssim": 0.746531
+    }
+   ],
+   "finetune": []
+  },
+  {
+   "clip": "Jockey",
+   "size": 200000,
+   "params": 206001,
+   "width": 13,
+   "mlp_hidden": 26,
+   "epochs": 1200,
+   "seed": 0,
+   "train_s": 2090.9,
+   "mse_rgb": 0.001974813412461016,
+   "unrounded": {
+    "psnr_y": 29.539,
+    "psnr_yuv": 31.074,
+    "ssim": 0.83875
+   },
+   "group": "longer",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 168120,
+     "kbps": 448.32,
+     "psnr_y": 29.4,
+     "psnr_yuv": 30.957,
+     "ssim": 0.836746,
+     "kbps_m2_format": 447.37
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 142597,
+     "kbps": 380.26,
+     "psnr_y": 28.901,
+     "psnr_yuv": 30.529,
+     "ssim": 0.831037
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 116847,
+     "kbps": 311.59,
+     "psnr_y": 27.665,
+     "psnr_yuv": 29.476,
+     "ssim": 0.811074,
+     "kbps_m2_format": 356.5
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 91033,
+     "kbps": 242.75,
+     "psnr_y": 24.65,
+     "psnr_yuv": 26.711,
+     "ssim": 0.745213
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 67723,
+     "kbps": 180.59,
+     "psnr_y": 18.503,
+     "psnr_yuv": 21.117,
+     "ssim": 0.589059
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 183019,
+     "kbps": 488.05,
+     "psnr_y": 29.44,
+     "psnr_yuv": 30.992,
+     "ssim": 0.837805
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 157536,
+     "kbps": 420.1,
+     "psnr_y": 29.168,
+     "psnr_yuv": 30.766,
+     "ssim": 0.835436
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 131967,
+     "kbps": 351.91,
+     "psnr_y": 28.183,
+     "psnr_yuv": 29.94,
+     "ssim": 0.825922
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 106267,
+     "kbps": 283.38,
+     "psnr_y": 25.715,
+     "psnr_yuv": 27.835,
+     "ssim": 0.795508
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 81071,
+     "kbps": 216.19,
+     "psnr_y": 21.659,
+     "psnr_yuv": 24.173,
+     "ssim": 0.715421
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 170292,
+     "kbps": 454.11,
+     "psnr_y": 29.399,
+     "psnr_yuv": 30.958,
+     "ssim": 0.837266
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 141686,
+     "kbps": 377.83,
+     "psnr_y": 29.059,
+     "psnr_yuv": 30.677,
+     "ssim": 0.834155
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 121365,
+     "kbps": 323.64,
+     "psnr_y": 28.059,
+     "psnr_yuv": 29.85,
+     "ssim": 0.82595
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 99806,
+     "kbps": 266.15,
+     "psnr_y": 26.133,
+     "psnr_yuv": 28.183,
+     "ssim": 0.798543
+    }
+   ],
+   "finetune": []
+  },
+  {
+   "clip": "Jockey",
+   "size": 100000,
+   "params": 100173,
+   "width": 9,
+   "mlp_hidden": 18,
+   "epochs": 600,
+   "seed": 1,
+   "train_s": 888.8,
+   "mse_rgb": 0.003906238011808859,
+   "unrounded": {
+    "psnr_y": 26.467,
+    "psnr_yuv": 28.127,
+    "ssim": 0.789264
+   },
+   "group": "seeds",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 82987,
+     "kbps": 221.3,
+     "psnr_y": 26.392,
+     "psnr_yuv": 28.067,
+     "ssim": 0.788119,
+     "kbps_m2_format": 220.4
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 70564,
+     "kbps": 188.17,
+     "psnr_y": 26.144,
+     "psnr_yuv": 27.865,
+     "ssim": 0.785613
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 58077,
+     "kbps": 154.87,
+     "psnr_y": 25.306,
+     "psnr_yuv": 27.178,
+     "ssim": 0.77302,
+     "kbps_m2_format": 176.57
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 45541,
+     "kbps": 121.44,
+     "psnr_y": 23.166,
+     "psnr_yuv": 25.361,
+     "ssim": 0.737213
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 33826,
+     "kbps": 90.2,
+     "psnr_y": 19.463,
+     "psnr_yuv": 22.05,
+     "ssim": 0.608355
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 89987,
+     "kbps": 239.97,
+     "psnr_y": 26.405,
+     "psnr_yuv": 28.078,
+     "ssim": 0.788405
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 77623,
+     "kbps": 206.99,
+     "psnr_y": 26.219,
+     "psnr_yuv": 27.927,
+     "ssim": 0.786389
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 65200,
+     "kbps": 173.87,
+     "psnr_y": 25.501,
+     "psnr_yuv": 27.353,
+     "ssim": 0.779745
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 52710,
+     "kbps": 140.56,
+     "psnr_y": 23.54,
+     "psnr_yuv": 25.751,
+     "ssim": 0.755149
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 40489,
+     "kbps": 107.97,
+     "psnr_y": 20.055,
+     "psnr_yuv": 22.706,
+     "ssim": 0.698051
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 75726,
+     "kbps": 201.94,
+     "psnr_y": 26.293,
+     "psnr_yuv": 27.989,
+     "ssim": 0.787583
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 64741,
+     "kbps": 172.64,
+     "psnr_y": 25.96,
+     "psnr_yuv": 27.722,
+     "ssim": 0.783177
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 54234,
+     "kbps": 144.62,
+     "psnr_y": 25.113,
+     "psnr_yuv": 27.035,
+     "ssim": 0.772411
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 44456,
+     "kbps": 118.55,
+     "psnr_y": 23.089,
+     "psnr_yuv": 25.358,
+     "ssim": 0.738146
+    }
+   ],
+   "finetune": []
+  },
+  {
+   "clip": "Jockey",
+   "size": 100000,
+   "params": 100173,
+   "width": 9,
+   "mlp_hidden": 18,
+   "epochs": 600,
+   "seed": 2,
+   "train_s": 890.9,
+   "mse_rgb": 0.003865558749789165,
+   "unrounded": {
+    "psnr_y": 26.505,
+    "psnr_yuv": 28.183,
+    "ssim": 0.788753
+   },
+   "group": "seeds",
+   "rounding": [
+    {
+     "scheme": "tensor",
+     "level": 8,
+     "bytes": 84058,
+     "kbps": 224.15,
+     "psnr_y": 26.439,
+     "psnr_yuv": 28.13,
+     "ssim": 0.787871,
+     "kbps_m2_format": 223.21
+    },
+    {
+     "scheme": "tensor",
+     "level": 7,
+     "bytes": 71620,
+     "kbps": 190.99,
+     "psnr_y": 26.217,
+     "psnr_yuv": 27.952,
+     "ssim": 0.785546
+    },
+    {
+     "scheme": "tensor",
+     "level": 6,
+     "bytes": 59128,
+     "kbps": 157.67,
+     "psnr_y": 25.479,
+     "psnr_yuv": 27.356,
+     "ssim": 0.776218,
+     "kbps_m2_format": 179.33
+    },
+    {
+     "scheme": "tensor",
+     "level": 5,
+     "bytes": 46570,
+     "kbps": 124.19,
+     "psnr_y": 23.663,
+     "psnr_yuv": 25.808,
+     "ssim": 0.740071
+    },
+    {
+     "scheme": "tensor",
+     "level": 4,
+     "bytes": 35001,
+     "kbps": 93.34,
+     "psnr_y": 19.565,
+     "psnr_yuv": 22.273,
+     "ssim": 0.656778
+    },
+    {
+     "scheme": "channel",
+     "level": 8,
+     "bytes": 90532,
+     "kbps": 241.42,
+     "psnr_y": 26.454,
+     "psnr_yuv": 28.142,
+     "ssim": 0.788176
+    },
+    {
+     "scheme": "channel",
+     "level": 7,
+     "bytes": 78169,
+     "kbps": 208.45,
+     "psnr_y": 26.263,
+     "psnr_yuv": 27.989,
+     "ssim": 0.786332
+    },
+    {
+     "scheme": "channel",
+     "level": 6,
+     "bytes": 65746,
+     "kbps": 175.32,
+     "psnr_y": 25.672,
+     "psnr_yuv": 27.517,
+     "ssim": 0.779476
+    },
+    {
+     "scheme": "channel",
+     "level": 5,
+     "bytes": 53247,
+     "kbps": 141.99,
+     "psnr_y": 23.899,
+     "psnr_yuv": 26.057,
+     "ssim": 0.758739
+    },
+    {
+     "scheme": "channel",
+     "level": 4,
+     "bytes": 40914,
+     "kbps": 109.1,
+     "psnr_y": 20.598,
+     "psnr_yuv": 23.205,
+     "ssim": 0.696001
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.03,
+     "bytes": 74692,
+     "kbps": 199.18,
+     "psnr_y": 26.336,
+     "psnr_yuv": 28.047,
+     "ssim": 0.786756
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.1,
+     "bytes": 63800,
+     "kbps": 170.13,
+     "psnr_y": 25.992,
+     "psnr_yuv": 27.77,
+     "ssim": 0.782817
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 0.3,
+     "bytes": 53597,
+     "kbps": 142.93,
+     "psnr_y": 25.121,
+     "psnr_yuv": 27.045,
+     "ssim": 0.771283
+    },
+    {
+     "scheme": "sensitivity",
+     "level": 1.0,
+     "bytes": 43997,
+     "kbps": 117.33,
+     "psnr_y": 23.059,
+     "psnr_yuv": 25.333,
+     "ssim": 0.739701
+    }
+   ],
+   "finetune": []
+  }
+ ],
+ "speed": [
+  {
+   "clip": "HoneyBee",
+   "what": "25875",
+   "device": "cuda",
+   "load_s": 0.0055,
+   "fps": 103.3
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "25875",
+   "device": "cpu",
+   "load_s": 0.004,
+   "fps": 21.4
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "49179",
+   "device": "cuda",
+   "load_s": 0.0186,
+   "fps": 102.0
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "49179",
+   "device": "cpu",
+   "load_s": 0.0065,
+   "fps": 16.0
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "100173",
+   "device": "cuda",
+   "load_s": 0.0169,
+   "fps": 87.6
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "100173",
+   "device": "cpu",
+   "load_s": 0.0094,
+   "fps": 8.1
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "206001",
+   "device": "cuda",
+   "load_s": 0.0336,
+   "fps": 70.4
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "206001",
+   "device": "cpu",
+   "load_s": 0.0252,
+   "fps": 7.3
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x264_medium_25",
+   "device": "cpu",
+   "fps": 2091.9
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x264_medium_40",
+   "device": "cpu",
+   "fps": 7958.3
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x264_medium_56",
+   "device": "cpu",
+   "fps": 1348.0
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x264_medium_80",
+   "device": "cpu",
+   "fps": 13601.7
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x264_medium_110",
+   "device": "cpu",
+   "fps": 10029.3
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x264_medium_160",
+   "device": "cpu",
+   "fps": 10055.9
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x264_medium_220",
+   "device": "cpu",
+   "fps": 3676.1
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x264_medium_320",
+   "device": "cpu",
+   "fps": 6506.4
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x264_medium_450",
+   "device": "cpu",
+   "fps": 5511.1
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x264_medium_650",
+   "device": "cpu",
+   "fps": 3947.5
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x265_medium_25",
+   "device": "cpu",
+   "fps": 6987.7
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x265_medium_40",
+   "device": "cpu",
+   "fps": 6108.6
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x265_medium_56",
+   "device": "cpu",
+   "fps": 5377.8
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x265_medium_80",
+   "device": "cpu",
+   "fps": 5218.2
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x265_medium_110",
+   "device": "cpu",
+   "fps": 3993.8
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x265_medium_160",
+   "device": "cpu",
+   "fps": 4078.3
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x265_medium_220",
+   "device": "cpu",
+   "fps": 3567.7
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x265_medium_320",
+   "device": "cpu",
+   "fps": 3115.3
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x265_medium_450",
+   "device": "cpu",
+   "fps": 2294.3
+  },
+  {
+   "clip": "HoneyBee",
+   "what": "x265_medium_650",
+   "device": "cpu",
+   "fps": 1848.8
+  },
+  {
+   "clip": "Jockey",
+   "what": "25875",
+   "device": "cuda",
+   "load_s": 0.0029,
+   "fps": 163.7
+  },
+  {
+   "clip": "Jockey",
+   "what": "25875",
+   "device": "cpu",
+   "load_s": 0.0022,
+   "fps": 98.9
+  },
+  {
+   "clip": "Jockey",
+   "what": "49179",
+   "device": "cuda",
+   "load_s": 0.0072,
+   "fps": 148.4
+  },
+  {
+   "clip": "Jockey",
+   "what": "49179",
+   "device": "cpu",
+   "load_s": 0.0029,
+   "fps": 82.1
+  },
+  {
+   "clip": "Jockey",
+   "what": "100173",
+   "device": "cuda",
+   "load_s": 0.0115,
+   "fps": 113.1
+  },
+  {
+   "clip": "Jockey",
+   "what": "100173",
+   "device": "cpu",
+   "load_s": 0.0077,
+   "fps": 40.4
+  },
+  {
+   "clip": "Jockey",
+   "what": "206001",
+   "device": "cuda",
+   "load_s": 0.0209,
+   "fps": 99.8
+  },
+  {
+   "clip": "Jockey",
+   "what": "206001",
+   "device": "cpu",
+   "load_s": 0.012,
+   "fps": 22.1
+  },
+  {
+   "clip": "Jockey",
+   "what": "x264_medium_25",
+   "device": "cpu",
+   "fps": 9432.3
+  },
+  {
+   "clip": "Jockey",
+   "what": "x264_medium_40",
+   "device": "cpu",
+   "fps": 9772.2
+  },
+  {
+   "clip": "Jockey",
+   "what": "x264_medium_56",
+   "device": "cpu",
+   "fps": 8075.5
+  },
+  {
+   "clip": "Jockey",
+   "what": "x264_medium_80",
+   "device": "cpu",
+   "fps": 9161.3
+  },
+  {
+   "clip": "Jockey",
+   "what": "x264_medium_110",
+   "device": "cpu",
+   "fps": 6415.6
+  },
+  {
+   "clip": "Jockey",
+   "what": "x264_medium_160",
+   "device": "cpu",
+   "fps": 6767.0
+  },
+  {
+   "clip": "Jockey",
+   "what": "x264_medium_220",
+   "device": "cpu",
+   "fps": 6165.4
+  },
+  {
+   "clip": "Jockey",
+   "what": "x264_medium_320",
+   "device": "cpu",
+   "fps": 4276.3
+  },
+  {
+   "clip": "Jockey",
+   "what": "x264_medium_450",
+   "device": "cpu",
+   "fps": 5391.0
+  },
+  {
+   "clip": "Jockey",
+   "what": "x264_medium_650",
+   "device": "cpu",
+   "fps": 4826.5
+  },
+  {
+   "clip": "Jockey",
+   "what": "x265_medium_25",
+   "device": "cpu",
+   "fps": 2920.3
+  },
+  {
+   "clip": "Jockey",
+   "what": "x265_medium_40",
+   "device": "cpu",
+   "fps": 2794.7
+  },
+  {
+   "clip": "Jockey",
+   "what": "x265_medium_56",
+   "device": "cpu",
+   "fps": 2779.9
+  },
+  {
+   "clip": "Jockey",
+   "what": "x265_medium_80",
+   "device": "cpu",
+   "fps": 2495.2
+  },
+  {
+   "clip": "Jockey",
+   "what": "x265_medium_110",
+   "device": "cpu",
+   "fps": 2657.8
+  },
+  {
+   "clip": "Jockey",
+   "what": "x265_medium_160",
+   "device": "cpu",
+   "fps": 1996.2
+  },
+  {
+   "clip": "Jockey",
+   "what": "x265_medium_220",
+   "device": "cpu",
+   "fps": 1820.4
+  },
+  {
+   "clip": "Jockey",
+   "what": "x265_medium_320",
+   "device": "cpu",
+   "fps": 1449.0
+  },
+  {
+   "clip": "Jockey",
+   "what": "x265_medium_450",
+   "device": "cpu",
+   "fps": 1290.8
+  },
+  {
+   "clip": "Jockey",
+   "what": "x265_medium_650",
+   "device": "cpu",
+   "fps": 1127.6
+  }
+ ],
+ "curves": {
+  "HoneyBee": {
+   "m2": [
+    [
+     55.77,
+     30.031
+    ],
+    [
+     106.3,
+     32.384
+    ],
+    [
+     209.55,
+     35.234
+    ],
+    [
+     438.87,
+     37.583
+    ]
+   ],
+   "8bit": [
+    [
+     55.81,
+     30.031
+    ],
+    [
+     106.43,
+     32.384
+    ],
+    [
+     209.38,
+     35.234
+    ],
+    [
+     438.62,
+     37.583
+    ]
+   ],
+   "sensitivity": [
+    [
+     45.22,
+     29.405
+    ],
+    [
+     88.44,
+     31.657
+    ],
+    [
+     177.25,
+     34.654
+    ],
+    [
+     357.16,
+     36.849
+    ]
+   ],
+   "final": [
+    [
+     45.4,
+     29.936
+    ],
+    [
+     89.21,
+     32.233
+    ],
+    [
+     179.11,
+     35.056
+    ],
+    [
+     361.89,
+     37.576
+    ]
+   ],
+   "x264_crf": [
+    [
+     22.38,
+     28.117
+    ],
+    [
+     28.93,
+     29.037
+    ],
+    [
+     39.9,
+     30.908
+    ],
+    [
+     53.99,
+     32.499
+    ],
+    [
+     89.23,
+     34.844
+    ],
+    [
+     149.99,
+     37.39
+    ],
+    [
+     263.0,
+     40.04
+    ],
+    [
+     509.6,
+     42.527
+    ],
+    [
+     1302.77,
+     44.53
+    ]
+   ],
+   "x264_medium": [
+    [
+     22.68,
+     28.302
+    ],
+    [
+     34.85,
+     30.318
+    ],
+    [
+     50.52,
+     32.489
+    ],
+    [
+     68.71,
+     33.921
+    ],
+    [
+     99.27,
+     35.526
+    ],
+    [
+     146.6,
+     37.401
+    ],
+    [
+     206.89,
+     38.963
+    ],
+    [
+     312.43,
+     40.789
+    ],
+    [
+     448.84,
+     42.192
+    ],
+    [
+     663.69,
+     43.293
+    ]
+   ],
+   "x264_best": [
+    [
+     21.47,
+     27.246
+    ],
+    [
+     32.75,
+     30.834
+    ],
+    [
+     46.21,
+     33.199
+    ],
+    [
+     65.01,
+     34.581
+    ],
+    [
+     95.91,
+     36.276
+    ],
+    [
+     132.22,
+     38.364
+    ],
+    [
+     190.86,
+     39.908
+    ],
+    [
+     280.95,
+     41.676
+    ],
+    [
+     408.71,
+     42.96
+    ],
+    [
+     613.13,
+     44.015
+    ]
+   ],
+   "x265_medium": [
+    [
+     37.71,
+     32.013
+    ],
+    [
+     55.38,
+     34.739
+    ],
+    [
+     71.33,
+     36.552
+    ],
+    [
+     96.79,
+     38.261
+    ],
+    [
+     122.05,
+     39.515
+    ],
+    [
+     158.74,
+     40.803
+    ],
+    [
+     208.0,
+     41.719
+    ],
+    [
+     292.07,
+     42.508
+    ],
+    [
+     412.55,
+     43.303
+    ],
+    [
+     601.85,
+     44.056
+    ]
+   ],
+   "x265_best": [
+    [
+     22.87,
+     29.982
+    ],
+    [
+     30.97,
+     27.233
+    ],
+    [
+     41.3,
+     33.96
+    ],
+    [
+     95.44,
+     39.046
+    ],
+    [
+     126.35,
+     40.465
+    ],
+    [
+     178.73,
+     42.038
+    ],
+    [
+     216.62,
+     42.704
+    ],
+    [
+     295.76,
+     43.569
+    ],
+    [
+     410.71,
+     44.321
+    ],
+    [
+     599.85,
+     44.998
+    ]
+   ]
+  },
+  "Jockey": {
+   "m2": [
+    [
+     58.76,
+     24.707
+    ],
+    [
+     111.1,
+     26.094
+    ],
+    [
+     222.23,
+     28.075
+    ],
+    [
+     456.77,
+     30.484
+    ]
+   ],
+   "8bit": [
+    [
+     58.97,
+     24.707
+    ],
+    [
+     111.49,
+     26.094
+    ],
+    [
+     223.15,
+     28.075
+    ],
+    [
+     458.02,
+     30.484
+    ]
+   ],
+   "sensitivity": [
+    [
+     35.57,
+     23.749
+    ],
+    [
+     66.55,
+     25.076
+    ],
+    [
+     145.37,
+     27.043
+    ],
+    [
+     300.19,
+     29.441
+    ]
+   ],
+   "final": [
+    [
+     35.72,
+     24.372
+    ],
+    [
+     67.7,
+     25.674
+    ],
+    [
+     147.3,
+     27.699
+    ],
+    [
+     307.49,
+     30.082
+    ]
+   ],
+   "x264_crf": [
+    [
+     186.37,
+     26.528
+    ],
+    [
+     213.48,
+     27.433
+    ],
+    [
+     266.11,
+     28.981
+    ],
+    [
+     326.06,
+     30.433
+    ],
+    [
+     484.55,
+     32.863
+    ],
+    [
+     770.75,
+     35.282
+    ],
+    [
+     1287.35,
+     37.767
+    ],
+    [
+     2251.66,
+     40.378
+    ],
+    [
+     4217.43,
+     43.009
+    ]
+   ],
+   "x264_medium": [
+    [
+     66.63,
+     19.677
+    ],
+    [
+     90.89,
+     21.734
+    ],
+    [
+     103.76,
+     20.221
+    ],
+    [
+     112.51,
+     20.204
+    ],
+    [
+     132.6,
+     23.522
+    ],
+    [
+     138.08,
+     23.89
+    ],
+    [
+     214.8,
+     27.008
+    ],
+    [
+     340.05,
+     30.326
+    ],
+    [
+     471.4,
+     32.521
+    ],
+    [
+     669.4,
+     34.377
+    ]
+   ],
+   "x264_best": [
+    [
+     89.94,
+     20.025
+    ],
+    [
+     106.97,
+     21.826
+    ],
+    [
+     115.97,
+     20.584
+    ],
+    [
+     117.23,
+     22.285
+    ],
+    [
+     132.76,
+     23.683
+    ],
+    [
+     133.06,
+     23.761
+    ],
+    [
+     212.25,
+     27.584
+    ],
+    [
+     304.8,
+     31.092
+    ],
+    [
+     424.16,
+     33.408
+    ],
+    [
+     603.28,
+     35.259
+    ]
+   ],
+   "x265_medium": [
+    [
+     88.4,
+     23.435
+    ],
+    [
+     88.64,
+     22.023
+    ],
+    [
+     98.31,
+     24.838
+    ],
+    [
+     106.65,
+     26.54
+    ],
+    [
+     110.72,
+     27.428
+    ],
+    [
+     158.73,
+     30.059
+    ],
+    [
+     214.42,
+     31.266
+    ],
+    [
+     309.42,
+     32.844
+    ],
+    [
+     428.64,
+     34.247
+    ],
+    [
+     625.08,
+     35.876
+    ]
+   ],
+   "x265_best": [
+    [
+     123.36,
+     29.223
+    ],
+    [
+     126.73,
+     29.278
+    ],
+    [
+     126.73,
+     29.278
+    ],
+    [
+     126.73,
+     29.278
+    ],
+    [
+     126.73,
+     29.278
+    ],
+    [
+     161.19,
+     31.516
+    ],
+    [
+     215.16,
+     32.869
+    ],
+    [
+     308.86,
+     34.421
+    ],
+    [
+     432.29,
+     35.926
+    ],
+    [
+     626.78,
+     37.526
+    ]
+   ]
+  }
+ },
+ "bd_rate": {
+  "HoneyBee": {
+   "m2": {
+    "x264_crf": {
+     "bd_rate": 110.0,
+     "from_db": 30.03,
+     "to_db": 37.58,
+     "share_of_our_curve": 1.0
+    },
+    "x264_medium": {
+     "bd_rate": 119.6,
+     "from_db": 30.03,
+     "to_db": 37.58,
+     "share_of_our_curve": 1.0
+    },
+    "x264_best": {
+     "bd_rate": 168.0,
+     "from_db": 30.03,
+     "to_db": 37.58,
+     "share_of_our_curve": 1.0
+    },
+    "x265_medium": {
+     "bd_rate": 247.9,
+     "from_db": 32.01,
+     "to_db": 37.58,
+     "share_of_our_curve": 0.74
+    },
+    "x265_best": {
+     "bd_rate": 271.4,
+     "from_db": 30.03,
+     "to_db": 37.58,
+     "share_of_our_curve": 1.0
+    }
+   },
+   "8bit": {
+    "x264_crf": {
+     "bd_rate": 110.0,
+     "from_db": 30.03,
+     "to_db": 37.58,
+     "share_of_our_curve": 1.0
+    },
+    "x264_medium": {
+     "bd_rate": 119.6,
+     "from_db": 30.03,
+     "to_db": 37.58,
+     "share_of_our_curve": 1.0
+    },
+    "x264_best": {
+     "bd_rate": 168.1,
+     "from_db": 30.03,
+     "to_db": 37.58,
+     "share_of_our_curve": 1.0
+    },
+    "x265_medium": {
+     "bd_rate": 247.8,
+     "from_db": 32.01,
+     "to_db": 37.58,
+     "share_of_our_curve": 0.74
+    },
+    "x265_best": {
+     "bd_rate": 271.4,
+     "from_db": 30.03,
+     "to_db": 37.58,
+     "share_of_our_curve": 1.0
+    }
+   },
+   "sensitivity": {
+    "x264_crf": {
+     "bd_rate": 99.0,
+     "from_db": 29.41,
+     "to_db": 36.85,
+     "share_of_our_curve": 1.0
+    },
+    "x264_medium": {
+     "bd_rate": 108.8,
+     "from_db": 29.41,
+     "to_db": 36.85,
+     "share_of_our_curve": 1.0
+    },
+    "x264_best": {
+     "bd_rate": 151.4,
+     "from_db": 29.41,
+     "to_db": 36.85,
+     "share_of_our_curve": 1.0
+    },
+    "x265_medium": {
+     "bd_rate": 229.0,
+     "from_db": 32.01,
+     "to_db": 36.85,
+     "share_of_our_curve": 0.65
+    },
+    "x265_best": {
+     "bd_rate": 253.4,
+     "from_db": 29.98,
+     "to_db": 36.85,
+     "share_of_our_curve": 0.92
+    }
+   },
+   "final": {
+    "x264_crf": {
+     "bd_rate": 82.4,
+     "from_db": 29.94,
+     "to_db": 37.58,
+     "share_of_our_curve": 1.0
+    },
+    "x264_medium": {
+     "bd_rate": 90.8,
+     "from_db": 29.94,
+     "to_db": 37.58,
+     "share_of_our_curve": 1.0
+    },
+    "x264_best": {
+     "bd_rate": 132.6,
+     "from_db": 29.94,
+     "to_db": 37.58,
+     "share_of_our_curve": 1.0
+    },
+    "x265_medium": {
+     "bd_rate": 205.3,
+     "from_db": 32.01,
+     "to_db": 37.58,
+     "share_of_our_curve": 0.73
+    },
+    "x265_best": {
+     "bd_rate": 222.8,
+     "from_db": 29.98,
+     "to_db": 37.58,
+     "share_of_our_curve": 0.99
+    },
+    "m2": {
+     "bd_rate": -12.8,
+     "from_db": 30.03,
+     "to_db": 37.58,
+     "share_of_our_curve": 0.99
+    }
+   }
+  },
+  "Jockey": {
+   "m2": {
+    "x264_crf": {
+     "bd_rate": 1.4,
+     "from_db": 26.53,
+     "to_db": 30.48,
+     "share_of_our_curve": 0.68
+    },
+    "x264_medium": {
+     "bd_rate": -21.6,
+     "from_db": 24.71,
+     "to_db": 30.48,
+     "share_of_our_curve": 1.0
+    },
+    "x264_best": {
+     "bd_rate": -12.1,
+     "from_db": 24.71,
+     "to_db": 30.48,
+     "share_of_our_curve": 1.0
+    },
+    "x265_medium": {
+     "bd_rate": 53.0,
+     "from_db": 24.71,
+     "to_db": 30.48,
+     "share_of_our_curve": 1.0
+    },
+    "x265_best": {
+     "bd_rate": 177.3,
+     "from_db": 29.22,
+     "to_db": 30.48,
+     "share_of_our_curve": 0.22
+    }
+   },
+   "8bit": {
+    "x264_crf": {
+     "bd_rate": 1.8,
+     "from_db": 26.53,
+     "to_db": 30.48,
+     "share_of_our_curve": 0.68
+    },
+    "x264_medium": {
+     "bd_rate": -21.3,
+     "from_db": 24.71,
+     "to_db": 30.48,
+     "share_of_our_curve": 1.0
+    },
+    "x264_best": {
+     "bd_rate": -11.8,
+     "from_db": 24.71,
+     "to_db": 30.48,
+     "share_of_our_curve": 1.0
+    },
+    "x265_medium": {
+     "bd_rate": 53.6,
+     "from_db": 24.71,
+     "to_db": 30.48,
+     "share_of_our_curve": 1.0
+    },
+    "x265_best": {
+     "bd_rate": 178.2,
+     "from_db": 29.22,
+     "to_db": 30.48,
+     "share_of_our_curve": 0.22
+    }
+   },
+   "sensitivity": {
+    "x264_crf": {
+     "bd_rate": -15.1,
+     "from_db": 26.53,
+     "to_db": 29.44,
+     "share_of_our_curve": 0.51
+    },
+    "x264_medium": {
+     "bd_rate": -42.3,
+     "from_db": 23.75,
+     "to_db": 29.44,
+     "share_of_our_curve": 1.0
+    },
+    "x264_best": {
+     "bd_rate": -36.8,
+     "from_db": 23.75,
+     "to_db": 29.44,
+     "share_of_our_curve": 1.0
+    },
+    "x265_medium": {
+     "bd_rate": 7.0,
+     "from_db": 23.75,
+     "to_db": 29.44,
+     "share_of_our_curve": 1.0
+    },
+    "x265_best": null
+   },
+   "final": {
+    "x264_crf": {
+     "bd_rate": -26.4,
+     "from_db": 26.53,
+     "to_db": 30.08,
+     "share_of_our_curve": 0.62
+    },
+    "x264_medium": {
+     "bd_rate": -46.4,
+     "from_db": 24.37,
+     "to_db": 30.08,
+     "share_of_our_curve": 1.0
+    },
+    "x264_best": {
+     "bd_rate": -40.4,
+     "from_db": 24.37,
+     "to_db": 30.08,
+     "share_of_our_curve": 1.0
+    },
+    "x265_medium": {
+     "bd_rate": 3.0,
+     "from_db": 24.37,
+     "to_db": 30.08,
+     "share_of_our_curve": 1.0
+    },
+    "x265_best": {
+     "bd_rate": 102.3,
+     "from_db": 29.22,
+     "to_db": 30.08,
+     "share_of_our_curve": 0.15
+    },
+    "m2": {
+     "bd_rate": -25.8,
+     "from_db": 24.71,
+     "to_db": 30.08,
+     "share_of_our_curve": 0.94
+    }
+   }
+  }
+ },
+ "demo": {
+  "HoneyBee": {
+   "ours": {
+    "kind": "sensitivity",
+    "finetune_s": 206.9,
+    "bytes": 67167,
+    "kbps": 179.11,
+    "psnr_y": 33.804,
+    "psnr_yuv": 35.056,
+    "ssim": 0.923262
+   },
+   "x264": {
+    "clip": "HoneyBee",
+    "codec": "x264_best",
+    "setting": 220,
+    "bytes": 71571,
+    "kbps": 190.86,
+    "psnr_y": 39.877,
+    "psnr_yuv": 39.908,
+    "ssim": 0.963256,
+    "encode_s": 1.56
+   },
+   "x265": {
+    "clip": "HoneyBee",
+    "codec": "x265_best",
+    "setting": 160,
+    "bytes": 67024,
+    "kbps": 178.73,
+    "psnr_y": 41.996,
+    "psnr_yuv": 42.038,
+    "ssim": 0.975808,
+    "encode_s": 11.0
+   }
+  },
+  "Jockey": {
+   "ours": {
+    "kind": "sensitivity",
+    "finetune_s": 202.6,
+    "bytes": 55237,
+    "kbps": 147.3,
+    "psnr_y": 25.942,
+    "psnr_yuv": 27.699,
+    "ssim": 0.783101
+   },
+   "x264": {
+    "clip": "Jockey",
+    "codec": "x264_best",
+    "setting": 110,
+    "bytes": 49898,
+    "kbps": 133.06,
+    "psnr_y": 21.47,
+    "psnr_yuv": 23.761,
+    "ssim": 0.72495,
+    "encode_s": 2.7
+   },
+   "x265": {
+    "clip": "Jockey",
+    "codec": "x265_best",
+    "setting": 160,
+    "bytes": 60446,
+    "kbps": 161.19,
+    "psnr_y": 30.36,
+    "psnr_yuv": 31.516,
+    "ssim": 0.849831,
+    "encode_s": 29.26
+   }
+  }
+ }
+}

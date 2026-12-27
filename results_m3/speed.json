@@ -1,0 +1,354 @@
+[
+ {
+  "clip": "HoneyBee",
+  "what": "25875",
+  "device": "cuda",
+  "load_s": 0.0055,
+  "fps": 103.3
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "25875",
+  "device": "cpu",
+  "load_s": 0.004,
+  "fps": 21.4
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "49179",
+  "device": "cuda",
+  "load_s": 0.0186,
+  "fps": 102.0
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "49179",
+  "device": "cpu",
+  "load_s": 0.0065,
+  "fps": 16.0
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "100173",
+  "device": "cuda",
+  "load_s": 0.0169,
+  "fps": 87.6
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "100173",
+  "device": "cpu",
+  "load_s": 0.0094,
+  "fps": 8.1
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "206001",
+  "device": "cuda",
+  "load_s": 0.0336,
+  "fps": 70.4
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "206001",
+  "device": "cpu",
+  "load_s": 0.0252,
+  "fps": 7.3
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x264_medium_25",
+  "device": "cpu",
+  "fps": 2091.9
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x264_medium_40",
+  "device": "cpu",
+  "fps": 7958.3
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x264_medium_56",
+  "device": "cpu",
+  "fps": 1348.0
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x264_medium_80",
+  "device": "cpu",
+  "fps": 13601.7
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x264_medium_110",
+  "device": "cpu",
+  "fps": 10029.3
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x264_medium_160",
+  "device": "cpu",
+  "fps": 10055.9
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x264_medium_220",
+  "device": "cpu",
+  "fps": 3676.1
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x264_medium_320",
+  "device": "cpu",
+  "fps": 6506.4
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x264_medium_450",
+  "device": "cpu",
+  "fps": 5511.1
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x264_medium_650",
+  "device": "cpu",
+  "fps": 3947.5
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x265_medium_25",
+  "device": "cpu",
+  "fps": 6987.7
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x265_medium_40",
+  "device": "cpu",
+  "fps": 6108.6
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x265_medium_56",
+  "device": "cpu",
+  "fps": 5377.8
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x265_medium_80",
+  "device": "cpu",
+  "fps": 5218.2
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x265_medium_110",
+  "device": "cpu",
+  "fps": 3993.8
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x265_medium_160",
+  "device": "cpu",
+  "fps": 4078.3
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x265_medium_220",
+  "device": "cpu",
+  "fps": 3567.7
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x265_medium_320",
+  "device": "cpu",
+  "fps": 3115.3
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x265_medium_450",
+  "device": "cpu",
+  "fps": 2294.3
+ },
+ {
+  "clip": "HoneyBee",
+  "what": "x265_medium_650",
+  "device": "cpu",
+  "fps": 1848.8
+ },
+ {
+  "clip": "Jockey",
+  "what": "25875",
+  "device": "cuda",
+  "load_s": 0.0029,
+  "fps": 163.7
+ },
+ {
+  "clip": "Jockey",
+  "what": "25875",
+  "device": "cpu",
+  "load_s": 0.0022,
+  "fps": 98.9
+ },
+ {
+  "clip": "Jockey",
+  "what": "49179",
+  "device": "cuda",
+  "load_s": 0.0072,
+  "fps": 148.4
+ },
+ {
+  "clip": "Jockey",
+  "what": "49179",
+  "device": "cpu",
+  "load_s": 0.0029,
+  "fps": 82.1
+ },
+ {
+  "clip": "Jockey",
+  "what": "100173",
+  "device": "cuda",
+  "load_s": 0.0115,
+  "fps": 113.1
+ },
+ {
+  "clip": "Jockey",
+  "what": "100173",
+  "device": "cpu",
+  "load_s": 0.0077,
+  "fps": 40.4
+ },
+ {
+  "clip": "Jockey",
+  "what": "206001",
+  "device": "cuda",
+  "load_s": 0.0209,
+  "fps": 99.8
+ },
+ {
+  "clip": "Jockey",
+  "what": "206001",
+  "device": "cpu",
+  "load_s": 0.012,
+  "fps": 22.1
+ },
+ {
+  "clip": "Jockey",
+  "what": "x264_medium_25",
+  "device": "cpu",
+  "fps": 9432.3
+ },
+ {
+  "clip": "Jockey",
+  "what": "x264_medium_40",
+  "device": "cpu",
+  "fps": 9772.2
+ },
+ {
+  "clip": "Jockey",
+  "what": "x264_medium_56",
+  "device": "cpu",
+  "fps": 8075.5
+ },
+ {
+  "clip": "Jockey",
+  "what": "x264_medium_80",
+  "device": "cpu",
+  "fps": 9161.3
+ },
+ {
+  "clip": "Jockey",
+  "what": "x264_medium_110",
+  "device": "cpu",
+  "fps": 6415.6
+ },
+ {
+  "clip": "Jockey",
+  "what": "x264_medium_160",
+  "device": "cpu",
+  "fps": 6767.0
+ },
+ {
+  "clip": "Jockey",
+  "what": "x264_medium_220",
+  "device": "cpu",
+  "fps": 6165.4
+ },
+ {
+  "clip": "Jockey",
+  "what": "x264_medium_320",
+  "device": "cpu",
+  "fps": 4276.3
+ },
+ {
+  "clip": "Jockey",
+  "what": "x264_medium_450",
+  "device": "cpu",
+  "fps": 5391.0
+ },
+ {
+  "clip": "Jockey",
+  "what": "x264_medium_650",
+  "device": "cpu",
+  "fps": 4826.5
+ },
+ {
+  "clip": "Jockey",
+  "what": "x265_medium_25",
+  "device": "cpu",
+  "fps": 2920.3
+ },
+ {
+  "clip": "Jockey",
+  "what": "x265_medium_40",
+  "device": "cpu",
+  "fps": 2794.7
+ },
+ {
+  "clip": "Jockey",
+  "what": "x265_medium_56",
+  "device": "cpu",
+  "fps": 2779.9
+ },
+ {
+  "clip": "Jockey",
+  "what": "x265_medium_80",
+  "device": "cpu",
+  "fps": 2495.2
+ },
+ {
+  "clip": "Jockey",
+  "what": "x265_medium_110",
+  "device": "cpu",
+  "fps": 2657.8
+ },
+ {
+  "clip": "Jockey",
+  "what": "x265_medium_160",
+  "device": "cpu",
+  "fps": 1996.2
+ },
+ {
+  "clip": "Jockey",
+  "what": "x265_medium_220",
+  "device": "cpu",
+  "fps": 1820.4
+ },
+ {
+  "clip": "Jockey",
+  "what": "x265_medium_320",
+  "device": "cpu",
+  "fps": 1449.0
+ },
+ {
+  "clip": "Jockey",
+  "what": "x265_medium_450",
+  "device": "cpu",
+  "fps": 1290.8
+ },
+ {
+  "clip": "Jockey",
+  "what": "x265_medium_650",
+  "device": "cpu",
+  "fps": 1127.6
+ }
+]
